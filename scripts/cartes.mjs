@@ -15,7 +15,10 @@ const env = k => String(process.env[k] || "").trim();
 const say = t => { console.log(t); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, t + "\n"); };
 
 if (!env("STRIPE_SECRET_KEY")) { say("⏸️ Le robot attend le secret STRIPE_SECRET_KEY dans GitHub (Settings → Secrets and variables → Actions)."); process.exit(0); }
-const stripe = new Stripe(env("STRIPE_SECRET_KEY"));
+const KEY = env("STRIPE_SECRET_KEY");
+// Aide au diagnostic sans jamais montrer la clé : début (public), longueur, et caractères suspects
+const keyInfo = () => `la clé commence par « ${KEY.slice(0, 8)} », fait ${KEY.length} caractères${/[.…•\s]/.test(KEY) ? ", et contient des points ou des espaces (clé masquée recopiée ?)" : ""}`;
+const stripe = new Stripe(KEY);
 
 // ---------- Outils ----------
 const ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -184,6 +187,6 @@ try {
   else if (cmd === "gerer") await gerer(a1, a2);
   else { console.log("Usage : node scripts/cartes.mjs robot | gerer CODE utilisee|annuler|renvoyer"); process.exit(1); }
 } catch (e) {
-  say(`❌ Erreur : ${e.type === "StripeAuthenticationError" ? "la clé Stripe est refusée (vérifie le secret STRIPE_SECRET_KEY)" : e.message}`);
+  say(`❌ Erreur : ${e.type === "StripeAuthenticationError" ? "la clé Stripe est refusée : " + keyInfo() + ". Une vraie clé commence par rk_live_ ou sk_live_ et fait plus de 100 caractères." : e.type === "StripePermissionError" ? "la clé Stripe n'a pas assez de droits : " + e.message : e.message}`);
   process.exit(1);
 }
