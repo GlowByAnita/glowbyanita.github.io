@@ -169,6 +169,12 @@ async function robot() {
 }
 
 async function gerer(raw, action) {
+  if (action === "test-email") {
+    const exp = new Date(); exp.setFullYear(exp.getFullYear() + 1);
+    const m = cardMail({ code: "CADEAU-EXEMPLE1", amount: 50, to: "Maman", from: "Julie", expires: exp.toISOString() });
+    await send(ANITA, "[TEST] " + m.subject, m.html, m.text);
+    say(`📧 E-mail de test envoyé à ${ANITA}.`); return;
+  }
   const code = clean(raw);
   if (!code) { say(`❌ Ce code n'a pas le bon format : « ${raw} » (exemple : CADEAU-AB12CD34).`); process.exit(1); }
   const cfg = await ensureLink();

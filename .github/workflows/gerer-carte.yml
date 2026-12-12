@@ -16,6 +16,7 @@ on:
           - utilisee
           - annuler
           - renvoyer
+          - test-email
 permissions:
   contents: write
   actions: write
