@@ -36,6 +36,15 @@ const field = (s, key) => (s.custom_fields || []).find(f => f.key === key)?.text
 async function ensureLink() {
   const cfg = readJSON(CONFIG, {});
   if (cfg.paymentLinkId) return cfg;
+  // Un lien existe peut-être déjà dans Stripe (créé par un passage précédent) : on le réutilise
+  for await (const l of stripe.paymentLinks.list({ active: true, limit: 100 })) {
+    if (l.metadata?.type === "giftcard") {
+      const out = { paymentLinkId: l.id, url: l.url };
+      writeFileSync(CONFIG, JSON.stringify(out, null, 2) + "\n");
+      say(`🔗 Lien de paiement Stripe retrouvé : ${l.url}`);
+      return out;
+    }
+  }
   const price = await stripe.prices.create({
     currency: "eur",
     custom_unit_amount: { enabled: true, minimum: 2000, maximum: 100000, preset: 5000 },
