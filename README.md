@@ -1,40 +1,39 @@
 # Site Glow by Anita
 
-Site de Glow by Anita : location de décoration et de matériel événementiel à Châtel-Guyon et dans le Puy-de-Dôme.
-Adresse : https://glowbyanita.netlify.app
+Location de décoration et de matériel événementiel à Châtel-Guyon et dans le Puy-de-Dôme.
+Adresse du site : **https://glowbyanita.github.io**
 
-## Comment ça marche
+## Comment ça marche (gratuit, sans crédits)
 
-- Chaque changement envoyé sur GitHub (branche `main`) met le site à jour tout seul sur Netlify, en 1 à 2 minutes.
-- Pas de crédits d'IA Netlify utilisés : Netlify ne fait que publier les fichiers.
+- **Le site** : tout ce qui est dans `public/` est publié par GitHub Pages à chaque changement (onglet Actions → « Publier le site »).
+- **La carte cadeau** : la cliente paie sur un lien Stripe « montant au choix ». Toutes les 10 minutes, le **robot** (onglet Actions → « Robot cartes cadeaux ») :
+  1. repère les nouveaux paiements,
+  2. crée un code (ex. `CADEAU-AB12CD34`) valable 1 an,
+  3. envoie la carte par e-mail (à l'acheteur ou directement à la personne) et une copie à Anita,
+  4. met à jour la page « Voir ma carte ».
+- Les infos des cartes restent dans **Stripe** (métadonnées du paiement). Le dépôt ne contient aucune adresse e-mail de cliente : la page publique ne garde qu'une empreinte des codes.
 
-## Ce qu'il y a dans le dépôt
+## Quand une cliente utilise sa carte (Anita)
 
-| Dossier | Contenu |
-|---|---|
-| `public/index.html` | Le site (accueil, boutique, tarifs, fidélité, carte cadeau, FAQ, contact) |
-| `public/img/` | Les photos du site |
-| `public/carte-cadeau/` | Pages carte cadeau : commander, merci, voir ma carte, gestion (Anita) |
-| `netlify/functions/` | Le « moteur » : paiement Stripe, envoi des e-mails, vérification des codes |
+github.com → ce dépôt → **Actions** → **Gérer une carte cadeau** → **Run workflow** → taper le code → choisir `utilisee` → **Run workflow**.
+(`annuler` = la rendre de nouveau valable, `renvoyer` = renvoyer l'e-mail.)
+La liste de toutes les cartes s'affiche en bas de chaque passage du robot.
 
-## Réglages à faire une seule fois dans Netlify
+## Secrets à mettre une seule fois
 
-Netlify → projet **glowbyanita** → **Project configuration** → **Environment variables** :
+Settings → Secrets and variables → Actions → New repository secret :
 
 | Nom | Valeur |
 |---|---|
-| `STRIPE_SECRET_KEY` | Clé secrète Stripe (commence par `sk_live_`) |
-| `STRIPE_WEBHOOK_SECRET` | Secret du webhook Stripe (commence par `whsec_`) |
+| `STRIPE_SECRET_KEY` | clé Stripe (rk_live_… ou sk_live_…) |
 | `GMAIL_USER` | glowbyanita9@gmail.com |
-| `GMAIL_APP_PASSWORD` | Mot de passe d'application Gmail (16 lettres) |
-| `GIFT_ADMIN_PIN` | Ton code PIN pour la page de gestion |
+| `GMAIL_APP_PASSWORD` | mot de passe d'application Gmail (16 lettres) |
 
-Webhook Stripe : `https://glowbyanita.netlify.app/api/stripe-webhook`, événement **checkout.session.completed**.
+## Dossiers
 
-## Pages utiles
-
-- Commander une carte : https://glowbyanita.netlify.app/carte-cadeau/
-- Voir une carte : https://glowbyanita.netlify.app/carte-cadeau/voir/
-- Gestion (Anita) : https://glowbyanita.netlify.app/carte-cadeau/gestion/
-
-_Dernière mise à jour des réglages : 12 décembre 2026._
+| Dossier | Contenu |
+|---|---|
+| `public/` | Le site et ses photos, et les pages carte cadeau |
+| `scripts/` | Le robot des cartes cadeaux |
+| `.github/workflows/` | Publication du site, robot, gestion d'une carte |
+| `netlify-redirect/` | Ancienne adresse glowbyanita.netlify.app → renvoie vers la nouvelle |

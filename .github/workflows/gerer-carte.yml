@@ -1,0 +1,45 @@
+# À lancer à la main (onglet Actions) quand une cliente utilise sa carte.
+name: Gérer une carte cadeau
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code de la carte (ex. CADEAU-AB12CD34)"
+        required: true
+        type: string
+      action:
+        description: "Que faire ?"
+        required: true
+        type: choice
+        default: utilisee
+        options:
+          - utilisee
+          - annuler
+          - renvoyer
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: cartes-cadeaux
+  cancel-in-progress: false
+jobs:
+  gerer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --omit=dev
+      - name: Appliquer
+        run: node scripts/cartes.mjs gerer "$CODE" "$ACTION"
+        env:
+          CODE: ${{ inputs.code }}
+          ACTION: ${{ inputs.action }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      - name: Mettre le site à jour si besoin
+        run: bash scripts/publier-si-change.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

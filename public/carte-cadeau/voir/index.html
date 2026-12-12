@@ -16,7 +16,7 @@
     <h1>Voir ma carte</h1>
     <form id="f" novalidate style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px">
       <label class="lbl" for="code">Votre code (dans l'e-mail)</label>
-      <input id="code" class="field" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ex. CADEAU-AB12CD" style="text-align:center;letter-spacing:.1em;text-transform:uppercase">
+      <input id="code" class="field" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ex. CADEAU-AB12CD34" style="text-align:center;letter-spacing:.1em;text-transform:uppercase">
       <p class="err" id="err" hidden></p>
       <button class="btn" type="submit" id="go">Voir ma carte</button>
     </form>
@@ -26,23 +26,28 @@
 <script src="/carte-cadeau/card.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-async function look(code) {
+async function look(raw) {
   $("err").hidden = true; const b = $("go"); b.disabled = true; b.textContent = "Recherche…";
   try {
-    const c = await GC.api("/api/gift-check?code=" + encodeURIComponent(code));
+    const n = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!(n.startsWith("CADEAU") && n.length === 14)) throw new Error("Ce code n'a pas le bon format (ex. CADEAU-AB12CD34).");
+    const code = "CADEAU-" + n.slice(6);
+    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)))].map(x => x.toString(16).padStart(2, "0")).join("");
+    const all = await (await fetch("/carte-cadeau/cards.json", { cache: "no-store" })).json();
+    const c = all[h];
+    if (!c) throw new Error("Je ne trouve pas ce code. Si vous venez de payer, attendez 30 minutes. Sinon, vérifiez-le ou écrivez à Anita.");
     const R = $("res"); R.textContent = "";
     const box = GC.el("div"); box.style.width = "100%"; R.appendChild(box);
-    GC.card(box, c.amount, c.to ? "Pour " + c.to : "Valable 1 an");
-    if (c.from) R.appendChild(GC.el("p", null, "Offerte par " + c.from + (c.occasion ? " · " + c.occasion : "")));
-    if (c.message) { const p = GC.el("p", null, "« " + c.message + " »"); p.style.cssText = "font-family:var(--display);font-style:italic;margin:0"; R.appendChild(p); }
-    const st = c.status === "valid" ? ["ok", "Valable jusqu'au " + GC.day(c.expiresAt)] : c.status === "used" ? ["no", "Déjà utilisée le " + GC.day(c.usedAt)] : ["no", "Expirée depuis le " + GC.day(c.expiresAt)];
-    R.appendChild(GC.el("span", "tag " + st[0], st[1]));
-    if (c.status === "valid") {
+    GC.card(box, c.a, c.t ? "Pour " + c.t : "Valable 1 an");
+    if (c.f) R.appendChild(GC.el("p", null, "Offerte par " + c.f));
+    const status = c.u ? ["no", "Déjà utilisée le " + GC.day(c.u)] : new Date(c.e) < new Date() ? ["no", "Expirée depuis le " + GC.day(c.e)] : ["ok", "Valable jusqu'au " + GC.day(c.e)];
+    R.appendChild(GC.el("span", "tag " + status[0], status[1]));
+    if (status[0] === "ok") {
       R.appendChild(GC.el("p", "hint", "Pour l'utiliser : réservez votre prestation (packs, location, déco) et donnez ce code à Anita. Le montant est déduit de votre total, en une fois."));
       const a = GC.el("a", "btn", "Réserver ma prestation"); a.href = "/#boutique"; R.appendChild(a);
     }
     R.hidden = false;
-  } catch (x) { $("err").textContent = x.message; $("err").hidden = false; }
+  } catch (x) { $("err").textContent = x.message || "Impossible de vérifier pour l'instant. Réessayez."; $("err").hidden = false; }
   finally { b.disabled = false; b.textContent = "Voir ma carte"; }
 }
 $("f").onsubmit = e => { e.preventDefault(); const c = $("code").value.trim(); if (!c) { $("err").textContent = "Entrez le code reçu par e-mail."; $("err").hidden = false; return; } look(c); };

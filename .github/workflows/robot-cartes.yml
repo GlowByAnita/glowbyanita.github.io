@@ -1,0 +1,31 @@
+# Toutes les 10 minutes : envoie les nouvelles cartes cadeaux payées et met à jour la page « Voir ma carte ».
+name: Robot cartes cadeaux
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: cartes-cadeaux
+  cancel-in-progress: false
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --omit=dev
+      - name: Envoyer les nouvelles cartes
+        run: node scripts/cartes.mjs robot
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      - name: Mettre le site à jour si besoin
+        run: bash scripts/publier-si-change.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

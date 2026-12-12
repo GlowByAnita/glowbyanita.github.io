@@ -1,13 +1,6 @@
+# Ancienne adresse glowbyanita.netlify.app : renvoie vers https://glowbyanita.github.io
+# On ne republie sur Netlify que si ce dossier change (pour ne pas dépenser ses crédits).
 [build]
-  publish = "public"
-  command = "echo 'Site statique, rien a construire'"
-
-[functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"
-
-# La page de gestion ne doit pas apparaître dans Google
-[[headers]]
-  for = "/carte-cadeau/gestion/*"
-  [headers.values]
-    X-Robots-Tag = "noindex"
+  publish = "netlify-redirect"
+  command = "echo redirection"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify-redirect/ netlify.toml"

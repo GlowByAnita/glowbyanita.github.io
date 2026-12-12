@@ -2,9 +2,8 @@
   "name": "glowbyanita-site",
   "private": true,
   "type": "module",
-  "description": "Site de Glow by Anita : décoration événementielle (Puy-de-Dôme)",
+  "description": "Site de Glow by Anita (GitHub Pages) et robot des cartes cadeaux",
   "dependencies": {
-    "@netlify/blobs": "^10.0.0",
     "nodemailer": "^7.0.0",
     "stripe": "^18.0.0"
   }
