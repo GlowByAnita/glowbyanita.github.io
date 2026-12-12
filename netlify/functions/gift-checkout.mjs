@@ -33,8 +33,11 @@ export default async (req) => {
     });
     return json({ url: s.url });
   } catch (e) {
-    console.error("Stripe checkout", e);
-    return fail("Le paiement n'a pas pu s'ouvrir. Réessayez dans un instant.", 502);
+    console.error("Stripe checkout", e.type, e.code, e.message);
+    const why = e.type === "StripeAuthenticationError" ? "clé Stripe refusée"
+      : e.type === "StripePermissionError" ? "la clé Stripe n'a pas le droit de créer un paiement"
+      : (e.code || e.type || "erreur inconnue");
+    return json({ error: "Le paiement n'a pas pu s'ouvrir. Réessayez dans un instant.", detail: why, stripe: String(e.message || "").slice(0, 200) }, 502);
   }
 };
 

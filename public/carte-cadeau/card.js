@@ -18,7 +18,7 @@ window.GC = {
   async api(path, body) {
     const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
     let j = {}; try { j = await r.json(); } catch (e) {}
-    if (!r.ok) throw new Error(j.error || "Une erreur est survenue. Réessayez dans un instant.");
+    if (!r.ok) throw new Error((j.error || "Une erreur est survenue. Réessayez dans un instant.") + (j.detail ? " (" + j.detail + ")" : ""));
     return j;
   }
 };

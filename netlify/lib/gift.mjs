@@ -5,7 +5,8 @@ import nodemailer from "nodemailer";
 export const ANITA = "glowbyanita9@gmail.com";
 export const SITE = "https://glowbyanita.netlify.app";
 
-export const env = k => (globalThis.Netlify ? Netlify.env.get(k) : process.env[k]) || "";
+// Les codes collés depuis un téléphone gardent parfois un espace ou un retour à la ligne : on les enlève
+export const env = k => String((globalThis.Netlify ? Netlify.env.get(k) : process.env[k]) || "").trim();
 
 export const json = (data, status = 200) => Response.json(data, { status });
 export const fail = (error, status = 400) => json({ error }, status);
