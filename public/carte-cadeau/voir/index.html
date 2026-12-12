@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ma carte cadeau · Glow by Anita</title>
+<link rel="icon" href="/img/d5da8d418b36e0b587286e9e681f8870.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Karla:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/carte-cadeau/style.css">
+</head>
+<body>
+<header class="hd"><div class="in"><a class="logo" href="/"><img src="/img/d5da8d418b36e0b587286e9e681f8870.png" alt="">Glow by Anita</a></div></header>
+<main class="in">
+  <div class="box arch center" style="max-width:560px;margin:20px auto">
+    <p class="eyebrow">Carte cadeau</p>
+    <h1>Voir ma carte</h1>
+    <form id="f" novalidate style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px">
+      <label class="lbl" for="code">Votre code (dans l'e-mail)</label>
+      <input id="code" class="field" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ex. CADEAU-AB12CD" style="text-align:center;letter-spacing:.1em;text-transform:uppercase">
+      <p class="err" id="err" hidden></p>
+      <button class="btn" type="submit" id="go">Voir ma carte</button>
+    </form>
+    <div id="res" hidden style="width:100%;display:flex;flex-direction:column;gap:12px;align-items:center"></div>
+  </div>
+</main>
+<script src="/carte-cadeau/card.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+async function look(code) {
+  $("err").hidden = true; const b = $("go"); b.disabled = true; b.textContent = "Recherche…";
+  try {
+    const c = await GC.api("/api/gift-check?code=" + encodeURIComponent(code));
+    const R = $("res"); R.textContent = "";
+    const box = GC.el("div"); box.style.width = "100%"; R.appendChild(box);
+    GC.card(box, c.amount, c.to ? "Pour " + c.to : "Valable 1 an");
+    if (c.from) R.appendChild(GC.el("p", null, "Offerte par " + c.from + (c.occasion ? " · " + c.occasion : "")));
+    if (c.message) { const p = GC.el("p", null, "« " + c.message + " »"); p.style.cssText = "font-family:var(--display);font-style:italic;margin:0"; R.appendChild(p); }
+    const st = c.status === "valid" ? ["ok", "Valable jusqu'au " + GC.day(c.expiresAt)] : c.status === "used" ? ["no", "Déjà utilisée le " + GC.day(c.usedAt)] : ["no", "Expirée depuis le " + GC.day(c.expiresAt)];
+    R.appendChild(GC.el("span", "tag " + st[0], st[1]));
+    if (c.status === "valid") {
+      R.appendChild(GC.el("p", "hint", "Pour l'utiliser : réservez votre prestation (packs, location, déco) et donnez ce code à Anita. Le montant est déduit de votre total, en une fois."));
+      const a = GC.el("a", "btn", "Réserver ma prestation"); a.href = "/#boutique"; R.appendChild(a);
+    }
+    R.hidden = false;
+  } catch (x) { $("err").textContent = x.message; $("err").hidden = false; }
+  finally { b.disabled = false; b.textContent = "Voir ma carte"; }
+}
+$("f").onsubmit = e => { e.preventDefault(); const c = $("code").value.trim(); if (!c) { $("err").textContent = "Entrez le code reçu par e-mail."; $("err").hidden = false; return; } look(c); };
+const q = new URLSearchParams(location.search).get("code");
+if (q) { $("code").value = q; look(q); }
+</script>
+</body>
+</html>

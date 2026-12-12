@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gestion des cartes cadeaux · Glow by Anita</title>
+<link rel="icon" href="/img/d5da8d418b36e0b587286e9e681f8870.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Karla:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/carte-cadeau/style.css">
+</head>
+<body>
+<header class="hd"><div class="in"><a class="logo" href="/"><img src="/img/d5da8d418b36e0b587286e9e681f8870.png" alt="">Glow by Anita</a><button class="btn small alt" id="out" type="button" hidden>Se déconnecter</button></div></header>
+<main class="in" style="max-width:640px">
+  <p class="eyebrow">Espace Anita</p>
+  <h1>Mes cartes cadeaux</h1>
+
+  <form class="box" id="login" novalidate style="margin-top:20px">
+    <label class="lbl" for="pin">Code PIN</label>
+    <input id="pin" class="field" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12">
+    <p class="err" id="lerr" hidden></p>
+    <button class="btn" type="submit" id="lgo">Entrer</button>
+  </form>
+
+  <section id="app" hidden style="margin-top:20px;display:flex;flex-direction:column;gap:14px">
+    <input id="search" class="field" type="search" placeholder="Rechercher un code ou un prénom">
+    <p class="hint" id="count"></p>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="box" id="detail" hidden style="margin-top:20px">
+    <button class="btn small alt" type="button" id="back" style="align-self:flex-start">← Toutes les cartes</button>
+    <div id="dcard"></div>
+    <div class="center" style="display:flex;flex-direction:column;gap:6px"><span class="code" id="dcode"></span><span class="tag" id="dstat"></span></div>
+    <ul class="rules" id="dinfo"></ul>
+    <p class="err" id="derr" hidden></p><p class="ok" id="dok" hidden></p>
+    <button class="btn" type="button" id="use">Marquer comme utilisée</button>
+    <button class="btn alt" type="button" id="resend">Renvoyer l'e-mail</button>
+  </section>
+</main>
+<script src="/carte-cadeau/card.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let pin = "", cards = [], cur = null;
+try { pin = sessionStorage.getItem("gc-pin") || ""; } catch (e) {}
+const call = body => GC.api("/api/gift-admin", Object.assign({ pin }, body));
+const status = c => c.usedAt ? ["no", "Utilisée le " + GC.day(c.usedAt)] : new Date(c.expiresAt) < new Date() ? ["no", "Expirée le " + GC.day(c.expiresAt)] : ["ok", "Valable jusqu'au " + GC.day(c.expiresAt)];
+
+async function load() {
+  try {
+    const r = await call({ action: "list" }); cards = r.cards || [];
+    $("login").hidden = true; $("app").hidden = false; $("out").hidden = false; render();
+    if (cur) open(cards.find(c => c.code === cur.code) || null);
+  } catch (x) { pin = ""; try { sessionStorage.removeItem("gc-pin"); } catch (e) {} $("login").hidden = false; $("app").hidden = true; $("lerr").textContent = x.message; $("lerr").hidden = false; }
+}
+function render() {
+  const q = $("search").value.trim().toLowerCase(); const L = $("list"); L.textContent = "";
+  const list = cards.filter(c => !q || [c.code, c.to, c.from].join(" ").toLowerCase().includes(q));
+  $("count").textContent = cards.length ? cards.length + " carte" + (cards.length > 1 ? "s" : "") + " vendue" + (cards.length > 1 ? "s" : "") : "Aucune carte vendue pour l'instant.";
+  list.forEach(c => {
+    const b = GC.el("button"); b.type = "button"; const st = status(c);
+    if (st[0] === "no") b.className = "off";
+    b.append(GC.el("b", null, (c.to || "Carte") + (c.from ? " · de " + c.from : "")), GC.el("small", null, c.code + " · " + st[1]), GC.el("strong", null, GC.eur(c.amount)));
+    b.onclick = () => open(c); L.appendChild(b);
+  });
+}
+function open(c) {
+  cur = c; if (!c) { $("detail").hidden = true; $("app").hidden = false; return; }
+  $("app").hidden = true; $("detail").hidden = false; $("derr").hidden = true; $("dok").hidden = true;
+  GC.card($("dcard"), c.amount, c.to ? "Pour " + c.to : "Valable 1 an");
+  $("dcode").textContent = c.code; const st = status(c); $("dstat").className = "tag " + st[0]; $("dstat").textContent = st[1];
+  const I = $("dinfo"); I.textContent = "";
+  [["Achetée le", GC.day(c.createdAt)], ["De la part de", c.from || "—"], ["Pour", c.to || "—"], ["Occasion", c.occasion || "—"], ["Acheteur", c.buyerEmail || "—"], ["Envoyée à", c.dest === "direct" ? c.recipientEmail : c.buyerEmail], ["Petit mot", c.message || "—"]].forEach(([a, v]) => { const li = GC.el("li"); li.append(GC.el("span", null, a), GC.el("b", null, v)); I.appendChild(li); });
+  $("use").textContent = c.usedAt ? "Annuler « utilisée »" : "Marquer comme utilisée";
+  window.scrollTo(0, 0);
+}
+async function act(action, btn, okText) {
+  btn.disabled = true; $("derr").hidden = true; $("dok").hidden = true;
+  try { await call({ action, code: cur.code }); $("dok").textContent = okText; $("dok").hidden = false; await load(); }
+  catch (x) { $("derr").textContent = x.message; $("derr").hidden = false; }
+  finally { btn.disabled = false; }
+}
+$("login").onsubmit = e => { e.preventDefault(); pin = $("pin").value.trim(); if (!pin) return; try { sessionStorage.setItem("gc-pin", pin); } catch (x) {} $("lerr").hidden = true; load(); };
+$("out").onclick = () => { try { sessionStorage.removeItem("gc-pin"); } catch (e) {} location.reload(); };
+$("search").oninput = render;
+$("back").onclick = () => open(null);
+$("use").onclick = () => act(cur.usedAt ? "unuse" : "use", $("use"), cur.usedAt ? "La carte est de nouveau valable." : "C'est noté : la carte est utilisée.");
+$("resend").onclick = () => act("resend", $("resend"), "E-mail renvoyé ✓");
+if (pin) load();
+</script>
+</body>
+</html>

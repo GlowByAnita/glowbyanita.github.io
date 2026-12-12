@@ -1,0 +1,1371 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Glow by Anita · Décoration événementielle Puy-de-Dôme</title>
+<meta name="description" content="Location de décoration et de matériel événementiel à Châtel-Guyon et dans tout le Puy-de-Dôme : arches, lumières, mange-debout. Devis gratuit.">
+<link rel="icon" href="/img/d5da8d418b36e0b587286e9e681f8870.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=Karla:wght@400;500;600;700&amp;display=swap">
+<style id="css">
+/* Layout : site une page aux formes d'arche (accueil, univers, aperçu réalisations, packs, zone, fidélité, contact) + vues Réalisations et Boutique, panier en feuille glissante, mode gestion pour Anita */
+:root{
+  --bg:#fbf3ed; --surface:#ffffff; --ink:#3a2a22; --muted:#86736a; --line:#ecdcd3;
+  --terra:#a65a40; --gold:#b88a4e; --rose:#d9b3a9; --dark:#3a2a22; --on-dark:#fbf3ed; --on-dark-soft:#e2cfc6; --zone-val:#e3ada1;
+  --t1:#f1e1cd; --t2:#f1dbd3; --t3:#e6dcd2; --t4:#f6eadf; --ok:#3f7d5c; --danger:#b3261e;
+  --display:"Fraunces", Georgia, "Times New Roman", serif; --body:"Karla", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(136px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;letter-spacing:.01em;padding-block:0 120px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.eyebrow{font-family:var(--display);font-style:italic;color:var(--terra);font-size:1.15rem;margin:0}
+.lead{color:var(--muted);margin:0;max-width:60ch}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* En-tête */
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:14px;padding-block:12px;position:relative}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0;margin-right:auto}
+.logo img{width:44px;height:44px;border-radius:99px;object-fit:cover;background:var(--surface);flex:0 0 auto;box-shadow:0 0 0 1px var(--line)}
+.logo span{font-family:var(--display);font-size:1.3rem;line-height:1.1}
+.pill{background:var(--dark);color:var(--on-dark);text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:99px;white-space:nowrap}
+.tabbar{border-top:1px solid var(--line)}
+.tabbar .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:8px;-webkit-overflow-scrolling:touch}
+.tabbar .in::-webkit-scrollbar{display:none}
+.tabbar a{flex:0 0 auto;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 15px;border-radius:99px;color:var(--muted);border:1px solid transparent;white-space:nowrap}
+.tabbar a:hover{color:var(--ink)}
+.tabbar a[aria-current="page"]{background:var(--dark);color:var(--on-dark)}
+@media (min-width:960px){.tabbar .in{justify-content:center}}
+.shortcuts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:6px}
+.sc{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+.sc b{font-family:var(--display);font-weight:500;font-size:1.2rem}
+.sc span{color:var(--muted);font-size:.9rem;line-height:1.4}
+.sc i{font-style:normal;color:var(--terra);font-weight:700;margin-top:auto;padding-top:6px}
+.next{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--t1);border-radius:20px;padding:20px;margin-top:22px}
+.next p{margin:0;font-family:var(--display);font-size:1.2rem}
+.admin-bar{background:var(--gold);color:var(--surface)}
+.faq{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 18px}
+.faq details.off{opacity:.55}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--terra);font-size:1.5rem;line-height:1;flex:0 0 auto}
+.faq details[open] summary::after{content:"−"}
+.faq .ans{padding:0 0 16px;color:var(--muted);white-space:pre-line;margin:0}
+.faq .edit-row{padding-bottom:14px}
+.sugg{display:flex;flex-direction:column;gap:10px}
+.sugg > .lbl{color:var(--gold)}
+.sg{border:1px dashed var(--gold);background:var(--t4);border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:space-between}
+.sg > div{flex:1 1 200px}
+.sg.save{border-style:solid;background:var(--t1)}
+.sg div{min-width:0}
+.sg b{display:block;font-size:.97rem}
+.sg span{display:block;font-size:.88rem;color:var(--muted);line-height:1.4}
+.sg .add{flex:0 0 auto;white-space:nowrap;background:var(--surface)}
+.budget{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px dashed var(--rose);border-radius:16px;padding:14px 16px;margin-top:16px}
+.budget p{margin:0;font-size:.95rem}
+.admin-bar .in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:10px;font-size:.92rem}
+.admin-bar .btn{background:var(--surface);color:var(--ink);border-color:var(--surface);padding:8px 16px;font-size:.88rem}
+.manage{font:inherit;font-size:.85rem;color:var(--muted);background:none;border:1px dashed var(--rose);border-radius:99px;padding:6px 14px;cursor:pointer}
+
+/* Boutons */
+.btn{font:inherit;font-weight:600;font-size:1rem;border-radius:99px;padding:14px 26px;border:1.5px solid var(--dark);background:var(--dark);color:var(--on-dark);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.2}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--surface)}
+.btn.small{padding:9px 18px;font-size:.92rem}
+.btn.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn[aria-disabled="true"],.btn:disabled{opacity:.45;pointer-events:none}
+.link{color:var(--terra);font-weight:600;text-decoration:none}
+.link:hover{text-decoration:underline}
+
+/* Sections */
+.sec{padding-block:56px 8px;display:flex;flex-direction:column;gap:14px}
+.sec h2{font-size:clamp(1.9rem,6.4vw,2.6rem)}
+.hero{padding-block:40px 20px;display:flex;flex-direction:column;gap:18px}
+.hero svg{width:min(320px,80%);height:auto;align-self:center;margin-bottom:8px}
+.hero h1{font-size:clamp(2.6rem,11vw,4.4rem);line-height:1.05}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.fine{color:var(--muted);font-size:.92rem;margin:0}
+@media (min-width:860px){.hero{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:auto auto auto auto auto;column-gap:48px;align-items:start}.hero svg{grid-column:2;grid-row:1 / span 5;align-self:center;width:100%}.hero > :not(svg){grid-column:1}}
+
+.univ{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:10px}
+.tile{border-radius:50% 50% 16px 16px / 90px 90px 16px 16px;border:1px solid rgb(58 42 34 / .1);padding:46px 14px 26px;text-align:center;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile h3{font-family:var(--body);font-weight:600;font-size:1.12rem;letter-spacing:.01em}
+.tile p{margin:0;color:var(--muted);font-size:.95rem}
+.tile.t1{background:var(--t1)}.tile.t2{background:var(--t2)}.tile.t3{background:var(--t3)}.tile.t4{background:var(--t4)}
+
+/* Réalisations */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 20px;margin-top:12px}
+.ev{display:flex;flex-direction:column;gap:10px;min-width:0;position:relative}
+.ev-open{display:block;padding:0;border:0;background:none;cursor:pointer;border-radius:46% 46% 16px 16px / 90px 90px 16px 16px;overflow:hidden;box-shadow:0 18px 30px -18px rgb(58 42 34 / .45);aspect-ratio:3/4;max-width:100%;position:relative}
+.ev-open img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+@media (prefers-reduced-motion:no-preference){.ev-open:hover img{transform:scale(1.03)}}
+.ev-open .count{position:absolute;right:12px;bottom:12px;background:rgb(58 42 34 / .75);color:var(--on-dark);font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px}
+.ev-ph{width:100%;height:100%;display:grid;place-items:center;background:var(--t2);color:var(--terra);font-family:var(--display);font-size:2.4rem}
+.ev figcaption{font-family:var(--display);font-style:italic;color:var(--muted);font-size:1.12rem;line-height:1.3}
+.ev figcaption small{display:block;font-family:var(--body);font-style:normal;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.ev.off{opacity:.55}
+.ev .edit{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:2}
+.add-card{border:2px dashed var(--gold);background:transparent;border-radius:46% 46% 16px 16px / 90px 90px 16px 16px;aspect-ratio:3/4;max-width:100%;font:inherit;font-weight:600;color:var(--gold);cursor:pointer;padding:20px}
+#apercu-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px;scrollbar-width:thin}
+#apercu-grid > *{flex:0 0 min(62%,260px);scroll-snap-align:start}
+.empty{color:var(--muted);text-align:center;padding:22px;border:1px dashed var(--rose);border-radius:16px;margin:0}
+
+/* Chips & onglets */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:4px}
+.chip{flex:0 0 auto;font:inherit;font-size:.92rem;font-weight:500;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:var(--on-dark)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:4px;max-width:420px}
+.tab{font:inherit;font-weight:600;font-size:.95rem;border:0;background:transparent;color:var(--muted);padding:10px;border-radius:99px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--dark);color:var(--on-dark)}
+
+/* Packs */
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;margin-top:14px;align-items:start}
+.pack{background:var(--surface);border:1px solid var(--line);border-radius:110px 110px 20px 20px;padding:52px 30px 28px;display:flex;flex-direction:column;gap:14px;position:relative;min-width:0}
+.pack.best{border:2px solid var(--gold)}
+.pack .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--surface);font-weight:700;font-size:.86rem;letter-spacing:.03em;padding:4px 16px;border-radius:99px;white-space:nowrap}
+.pack h3{font-size:1.6rem}
+.pack .amount{font-family:var(--display);font-size:2.8rem;color:var(--terra);line-height:1;font-variant-numeric:tabular-nums}
+.pack ul{list-style:none;margin:10px 0 0;padding:0}
+.pack li{padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.pack li:last-child{border-bottom:0}
+.pack .foot{display:flex;justify-content:flex-start;padding-top:4px}
+.pack.off{opacity:.55}
+.add-pack{border:2px dashed var(--gold);background:transparent;border-radius:110px 110px 20px 20px;min-height:220px;font:inherit;font-weight:600;color:var(--gold);cursor:pointer}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.35rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;padding-left:12px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:8px}
+
+/* Zone */
+.zone{background:var(--dark);color:var(--on-dark);border-radius:24px;padding:44px 26px 34px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.zone h2{color:var(--on-dark)}
+.zone p{color:var(--on-dark-soft);margin:0;max-width:52ch}
+.zone table{max-width:520px;margin-top:6px}
+.zone td{border-bottom-color:rgb(251 243 237 / .22);text-align:center;font-weight:400}
+.zone td:last-child{color:var(--zone-val);font-weight:700;text-align:right}
+.zone .link{color:var(--zone-val)}
+
+/* Fidélité */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.stat{background:var(--t2);border-radius:50% 50% 16px 16px / 70px 70px 16px 16px;padding:34px 14px 22px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.stat strong{font-family:var(--display);font-size:2.4rem;font-weight:500;color:var(--terra);line-height:1}
+.stat span{font-size:.92rem;color:var(--muted)}
+.rw{display:flex;flex-direction:column;gap:0;list-style:none;padding:0;margin:0}
+.rw li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.rw li:last-child{border-bottom:0}
+.rw b{color:var(--terra);white-space:nowrap;font-variant-numeric:tabular-nums}
+.label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+/* Glow Rewards : consultation par code + espace Anita */
+.rwc{background:var(--surface);border:1px solid var(--line);border-radius:110px 110px 22px 22px;padding:46px 22px 24px;display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center}
+.rwc h3{font-size:1.5rem}
+.rwc form{display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px}
+.rwc .field{text-align:center;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.rw-res{width:100%;display:flex;flex-direction:column;gap:14px;text-align:left}
+.rw-hi{font-family:var(--display);font-size:1.3rem;text-align:center;margin:0}
+.rw-big{font-family:var(--display);font-size:4rem;line-height:1;color:var(--terra);text-align:center;font-variant-numeric:tabular-nums}
+.rw-big small{display:block;font-family:var(--body);font-size:.95rem;color:var(--muted);margin-top:6px}
+.prog{height:10px;border-radius:99px;background:var(--t2);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.rw-list li.ok span::before{content:"✓ ";color:var(--ok);font-weight:700}
+.rw-list li.ok b{color:var(--ok)}
+.hist{list-style:none;margin:0;padding:0;font-size:.92rem}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.hist li:last-child{border-bottom:0}
+.hist small{display:block;color:var(--muted)}
+.hist b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hist b.neg{color:var(--terra)}
+.anita{font:inherit;font-size:.85rem;color:var(--muted);background:none;border:1px dashed var(--rose);border-radius:99px;padding:6px 14px;cursor:pointer;align-self:center}
+.adm{border:2px solid var(--gold);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--t4)}
+.adm-h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.adm-h h3{font-size:1.35rem}
+.cl{display:flex;flex-direction:column;gap:8px}
+.cl button{font:inherit;text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--ink)}
+.cl b{font-weight:600}
+.cl small{color:var(--muted);letter-spacing:.06em}
+.cl strong{grid-row:1 / span 2;grid-column:2;font-family:var(--display);font-weight:500;font-size:1.4rem;color:var(--terra);font-variant-numeric:tabular-nums}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 12px;cursor:pointer}
+.quick button b{color:var(--terra)}
+.quick button:disabled{opacity:.4;cursor:default}
+.code-box{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--t1);border-radius:14px;padding:12px 14px;flex-wrap:wrap}
+.code-box span{font-weight:700;letter-spacing:.14em;font-size:1.1rem;user-select:all}
+.pend{background:var(--t1);border-radius:12px;padding:10px 12px;font-size:.92rem}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:8px;align-items:start}
+.form{display:flex;flex-direction:column;gap:14px}
+.group{display:flex;flex-direction:column;gap:6px}
+.lbl{font-size:.92rem;font-weight:600}
+.field,select,input[type=date]{font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 13px;width:100%}
+textarea.field{min-height:110px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg.one{grid-template-columns:1fr}
+.seg button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;cursor:pointer;text-align:left;line-height:1.3}
+.seg button[aria-pressed="true"]{border-color:var(--gold);background:var(--t4);box-shadow:inset 0 0 0 1px var(--gold)}
+.seg small{display:block;color:var(--muted)}
+.hint{font-size:.88rem;color:var(--muted);margin:0}
+.err{font-size:.9rem;color:var(--danger);margin:0}
+.coord{display:flex;flex-direction:column;gap:10px}
+.coord .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line)}
+.coord .row span{user-select:all;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.copy{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer}
+
+/* Boutique */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0;position:relative}
+.card.in-cart{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.card.off{opacity:.55}
+.tag{position:absolute;top:10px;left:10px;background:var(--dark);color:var(--on-dark);font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;z-index:1}
+.ph{aspect-ratio:4/3;max-width:100%;background:var(--t2);display:grid;place-items:center;color:var(--terra);font-family:var(--display);font-size:2rem;overflow:hidden;position:relative}
+.ph img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.ph img.bgimg{position:absolute;inset:0;object-fit:cover;filter:blur(18px) saturate(1.1);transform:scale(1.15);opacity:.5}
+.line .ph img.bgimg,.thumbs .ph img.bgimg{display:none}
+.line .ph img,.thumbs .ph img{object-fit:cover}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3{font-size:1.15rem;min-width:0;overflow-wrap:anywhere}
+.price{font-family:var(--display);font-size:1.35rem;color:var(--terra);white-space:nowrap;font-variant-numeric:tabular-nums}
+.price small{font-family:var(--body);font-size:.75rem;color:var(--muted)}
+.desc{color:var(--muted);font-size:.92rem;margin:0}
+.desc ul{margin:0;padding-left:18px}
+.foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stock{font-size:.8rem;color:var(--muted)}
+.add{font:inherit;font-weight:600;font-size:.92rem;border:1.5px solid var(--dark);background:transparent;color:var(--ink);padding:8px 18px;border-radius:99px;cursor:pointer}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.1rem;line-height:1;cursor:pointer}
+.qty button:disabled{opacity:.4;cursor:default}
+.qty output{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.new-card{border:2px dashed var(--gold);background:transparent;border-radius:22px;min-height:200px;font:inherit;font-weight:600;color:var(--gold);cursor:pointer}
+.custom{background:var(--t1);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.custom p{margin:0}
+
+/* Pied de page */
+.ft{margin-top:64px;border-top:1px solid var(--line)}
+.ft .in{padding-block:28px;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.92rem}
+.ft strong{font-family:var(--display);font-weight:500;font-size:1.2rem;color:var(--ink)}
+
+/* Barre panier & feuilles */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:6;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -10px 24px rgb(58 42 34 / .06)}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.total span{display:block;font-size:.78rem;color:var(--muted)}
+.total strong{font-family:var(--display);font-size:1.5rem;font-weight:500;font-variant-numeric:tabular-nums}
+.scrim{position:fixed;inset:0;background:rgb(40 24 18 / .5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:22px max(18px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sheet h2{font-size:1.6rem}
+.x{font:inherit;border:0;background:var(--bg);color:var(--ink);width:38px;height:38px;border-radius:99px;cursor:pointer;font-size:1.1rem;flex:0 0 auto}
+.lines{display:flex;flex-direction:column;gap:10px}
+.line{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center}
+.line .ph{width:48px;height:48px;aspect-ratio:auto;border-radius:10px;font-size:1rem}
+.line .n{font-weight:500;font-size:.95rem;min-width:0}
+.line .n small{display:block;color:var(--muted);font-variant-numeric:tabular-nums}
+tr.sum td{border:0;font-size:1.05rem;padding-top:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.depo{border:1.5px solid var(--gold);background:var(--t4);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.depo p{margin:0}
+.depo .btn{width:100%}
+.lb-photos{display:flex;flex-direction:column;gap:12px}
+.lb-photos img{width:100%;border-radius:16px;display:block}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.thumbs .t{position:relative}
+.thumbs .ph{width:84px;height:84px;aspect-ratio:auto;border-radius:12px;font-size:1rem}
+.thumbs .rm{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:99px;border:0;background:var(--dark);color:var(--on-dark);cursor:pointer;font-size:.85rem}
+.thumbs .cover{position:absolute;left:6px;bottom:6px;font-size:.66rem;font-weight:700;background:var(--gold);color:var(--surface);padding:1px 6px;border-radius:99px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.confirm{border:1px solid var(--danger);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:.95rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--dark);color:var(--on-dark);padding:10px 18px;border-radius:99px;font-size:.92rem;z-index:30;max-width:calc(100% - 32px);text-align:center}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+/* Carte cadeau */
+.gift-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;align-items:start;margin-top:8px}
+.gcard-zone{background:var(--t1);border-radius:50% 50% 20px 20px / 140px 140px 20px 20px;padding:80px 22px 48px;display:flex;justify-content:center}
+.gcard{position:relative;width:100%;max-width:360px;aspect-ratio:1.6;background:var(--dark);color:var(--on-dark);border-radius:18px;transform:rotate(-4deg);box-shadow:0 22px 34px -18px rgb(58 42 34 / .6);overflow:hidden}
+.gcard::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);border-radius:12px;opacity:.7}
+.gcard .rib{position:absolute;top:0;bottom:0;left:56%;width:12px;background:var(--gold)}
+.gc-brand{position:absolute;top:20px;left:22px;font-size:.62rem;letter-spacing:.3em}
+.gc-t{position:absolute;left:22px;top:36%;font-family:var(--display);font-size:1.9rem;line-height:1}
+.gc-t i{display:block;color:var(--on-dark-soft)}
+.gc-valid{position:absolute;left:22px;bottom:18px;font-size:.72rem;color:var(--on-dark-soft)}
+.gc-amt{position:absolute;right:22px;bottom:12px;font-family:var(--display);font-size:1.8rem;font-variant-numeric:tabular-nums}
+.gcard svg{position:absolute;right:20px;top:24%;width:30%}
+.amts{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.amts button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 8px;cursor:pointer}
+.amts button[aria-pressed="true"]{border-color:var(--gold);background:var(--t4);box-shadow:inset 0 0 0 1px var(--gold)}
+.steps{margin:0;padding-left:20px}
+.steps li{margin-bottom:6px}
+</style>
+<script type="application/json" id="data">{"site": {"logo": "d5da8d418b36e0b587286e9e681f8870.png", "google": "https://www.google.com/search?q=Glow+by+Anita+Ch%C3%A2tel-Guyon"}, "cats": [{"id": "packs", "name": "Packs", "sub": "Tout est réuni, au meilleur prix."}, {"id": "arches", "name": "Arches", "sub": "Le point fort de votre décor et de vos photos."}, {"id": "decor", "name": "Décor & accueil", "sub": "Pour accueillir vos invités et guider le déroulé."}, {"id": "mobilier", "name": "Mobilier & abri", "sub": "Tables hautes et tente pour recevoir dedans comme dehors."}, {"id": "textile", "name": "Housses", "sub": "Habillez les mange-debout à vos couleurs."}, {"id": "reception", "name": "Réception & boissons", "sub": "Glaçons et boissons fraîches pour le cocktail."}, {"id": "lumieres", "name": "Lumières & effets", "sub": "Ambiance soirée : laser, couleurs et fumée."}], "items": [{"id": "p-arche", "cat": "packs", "name": "Pack arche", "price": 69, "photo": "ef87ae53642e0633364171bc6ca4a8e4.jpg", "desc": "Arche avec ou sans housse\nBallons ou rideaux\nPersonnalisation en supplément", "max": 1}, {"id": "p-lumiere", "cat": "packs", "name": "Pack lumière", "price": 45, "photo": "e3ebf5e3663fad10960b9296c70dc06f.jpg", "desc": "Laser vert\nLumière multicolore\nMachine à fumée, liquide inclus", "max": 1}, {"id": "p-cocktail", "cat": "packs", "name": "Pack cocktail", "price": 79, "photo": "40c3e89c24963f4ab75feacfc43b5c02.jpg", "desc": "4 mange-debout ronds (sans housse)\nMachine à glaçons", "max": 1}, {"id": "p-elegance", "cat": "packs", "name": "Pack cocktail Élégance", "price": 99, "photo": "55f4ca4e645d77f51fbbb9a88f5412ee.jpg", "desc": "4 mange-debout ronds, housses coordonnées au choix\nMachine à glaçons\n2 distributeurs à boisson 8 L", "max": 1, "badge": "Le plus complet"}, {"id": "arche-3x3", "cat": "arches", "name": "Arche métal 3 × 3 m", "price": 35, "photo": "d0d144c793084f670f39617a86723aa8.jpg", "desc": "Grande arche pour ballons, rideaux ou fleurs.", "max": 1}, {"id": "arches-dorees", "cat": "arches", "name": "Arche en métal doré", "price": 15, "unit": true, "photo": "e7a25777c6fa544af6325b554a6bc48a.jpg", "desc": "Arches arrondies dorées : 120, 150 et 180 cm. Superbes en trio.", "max": 3}, {"id": "arche-hexa", "cat": "arches", "name": "Arche hexagonale en bois", "price": 30, "photo": "9e7c7a1db692c6c22667818a79d48ee4.jpg", "desc": "Arche bois de 2 m, style bohème.", "max": 1}, {"id": "chevalet", "cat": "decor", "name": "Chevalet noir", "price": 8, "photo": "695b9f012a44d099cc82f8937a575d25.jpg", "desc": "Pour votre panneau de bienvenue.", "max": 1}, {"id": "pupitre", "cat": "decor", "name": "Pupitre", "price": 8, "photo": "9373dbd98b3745b984419d7f16eb3bbc.jpg", "desc": "Pour un livre d'or ou un plan de table.", "max": 1}, {"id": "mange-debout", "cat": "mobilier", "name": "Mange-debout pliant", "price": 12, "unit": true, "photo": "6376e44ce16d88261c50240b68bcbf66.jpg", "desc": "Table haute ronde 80 × 110 cm.", "max": 4}, {"id": "tente", "cat": "mobilier", "name": "Tente 17 m²", "price": 50, "photo": "f4b246c38d4f551e4aef728a1cbfdcc3.jpg", "desc": "Pour abriter un buffet ou un coin extérieur.", "max": 1}, {"id": "housse-blanc", "cat": "textile", "name": "Housse mange-debout blanche", "price": 4, "unit": true, "photo": "d3c78541642c1541e0310007f15e7b5e.jpg", "desc": "80 × 110 cm.", "max": 4}, {"id": "housse-beige", "cat": "textile", "name": "Housse mange-debout beige", "price": 4, "unit": true, "photo": "a95ecb1238ae01aa447902d3d5e3239d.jpg", "desc": "80 × 110 cm.", "max": 2}, {"id": "housse-marron", "cat": "textile", "name": "Housse mange-debout marron", "price": 4, "unit": true, "photo": "7f6baa135f1ded8f7e60993b347c8827.jpg", "desc": "80 × 110 cm.", "max": 2}, {"id": "glacons", "cat": "reception", "name": "Machine à glaçons", "price": 35, "photo": "f4b6e30512a14b676a4db754797fbb2f.jpg", "desc": "", "max": 1}, {"id": "distrib", "cat": "reception", "name": "Distributeur à boisson 8 L", "price": 8, "unit": true, "photo": "2815e79feadda3e9f0599f7ba00b4b1a.jpg", "desc": "", "max": 3}, {"id": "laser", "cat": "lumieres", "name": "Laser vert", "price": 15, "photo": "4634d8e93784085224a157afced8cbb5.jpg", "desc": "", "max": 1}, {"id": "multicolore", "cat": "lumieres", "name": "Lumière multicolore", "price": 8, "unit": true, "photo": "59629cd775cb978f459426c9fec041b5.jpg", "desc": "", "max": 4}, {"id": "fumee", "cat": "lumieres", "name": "Machine à fumée", "price": 25, "photo": "2c5c5c5b275b07c38d091cf3d1de970b.jpg", "desc": "Liquide inclus.", "max": 1}], "events": [{"id": "e-savane", "title": "Arche 1 an — thème savane", "type": "Anniversaires", "desc": "Vert sauge, or et terracotta, avec les animaux de la savane.", "photos": ["28281045e5b8498664e8d7692b8a3ff5.jpg"]}, {"id": "e-ocean", "title": "Arche 1 an — thème océan", "type": "Anniversaires", "desc": "Bleu et sauge, baleines et coquillages.", "photos": ["2d08fe597e4a5433b0d9e429a2ab4a06.jpg"]}, {"id": "e-hexa", "title": "Arche hexagonale — sauge & champagne", "type": "Sur mesure", "desc": "Arche en bois habillée de ballons sauge, champagne et or rose.", "photos": ["52c04ddbf2e39633dc29c2e1f162610a.jpg"]}], "faq": [{"id": "f-reserver", "q": "Comment réserver ?", "a": "Dans la Boutique, ajoutez un pack ou du matériel au panier, indiquez la date, la livraison et la distance, puis touchez « Réserver ». Le formulaire s'ouvre avec votre panier déjà rempli : ajoutez vos coordonnées et l'adresse de l'événement, puis envoyez. Je vérifie la disponibilité et je vous envoie le prix exact avec le lien de paiement sous 24 à 48h."}, {"id": "f-devis", "q": "Le devis est-il gratuit ?", "a": "Oui, toujours. Écrivez-moi depuis l'onglet Contact avec votre date, votre lieu et votre thème : je vous réponds sous 24 à 48h avec un devis gratuit et sans engagement."}, {"id": "f-zone", "q": "Où intervenez-vous ?", "a": "Je suis basée à Châtel-Guyon et je me déplace dans tout le Puy-de-Dôme : Riom, Volvic, Combronde, Clermont-Ferrand et au-delà. Le déplacement est gratuit jusqu'à 10 km, puis de 10 € à 65 € selon la distance (au-delà de 80 km : sur devis). La grille complète est dans l'onglet Tarifs & zone."}, {"id": "f-retrait", "q": "Puis-je venir chercher le matériel moi-même ?", "a": "Oui. Le retrait au point de rendez-vous est gratuit : choisissez « Je récupère le matériel » dans le panier. Vous pouvez aussi opter pour la livraison seule et installer vous-même."}, {"id": "f-montage", "q": "Vous occupez-vous de l'installation ?", "a": "Oui, en option. Petit montage 30 €, montage classique 50 €, montage important 70 à 100 €. Démontage 30 à 50 €. Montage + démontage : 80 à 130 € selon la taille de l'installation."}, {"id": "f-perso", "q": "Pouvez-vous personnaliser le décor (couleurs, thème, prénom) ?", "a": "Oui ! Je m'adapte à vos couleurs, votre thème ou un prénom (personnalisation en supplément). Envoyez-moi vos idées ou une photo d'inspiration, on en discute ensemble."}, {"id": "f-avance", "q": "Combien de temps à l'avance faut-il réserver ?", "a": "Le plus tôt possible, surtout pour les week-ends et la période des mariages : le matériel est réservé dans l'ordre des demandes. Pour une date proche, écrivez-moi quand même, je vous dis tout de suite si c'est possible."}, {"id": "f-acompte", "q": "Faut-il verser un acompte ?", "a": "Rien n'est à payer au moment de votre demande. Je vérifie d'abord la disponibilité, puis je vous envoie le prix exact (déplacement calculé selon votre adresse) avec deux possibilités : tout régler en ligne, ou, pour une réservation à partir de 50 €, verser un acompte de 30 € pour bloquer votre date. L'acompte est déduit du total et le solde se règle le jour J, par carte ou en espèces. En dessous de 50 €, vous pouvez aussi tout régler le jour J. Paiement en ligne sécurisé par Stripe."}, {"id": "f-cadeau", "q": "Proposez-vous des cartes cadeaux ?", "a": "Oui ! Dans l'onglet Carte cadeau, choisissez le montant (à partir de 20 €) et l'occasion, puis envoyez votre demande. Après le paiement, je l'envoie par e-mail avec son code, à vous ou directement à la personne. Elle s'utilise en une fois, au moment de réserver, et elle est valable 1 an à partir de l'achat, sur les packs, la location de matériel et la décoration."}, {"id": "f-fidelite", "q": "Comment fonctionnent les Glow Points ?", "a": "Chaque réservation vous rapporte des points (+1 par prestation, +2 par amie parrainée qui réserve…). Dès 3 points, vous profitez d'une remise sur votre prochaine prestation. Tous les détails sont dans l'onglet Fidélité."}], "cards": {"2a6d6db87e9260499eec38160b408a55": "eQcCnuno+nwVCoLfDfiecZOgrRXUMYIdXqEzzsJuFuy7HOkd9QiCj3e7s5KJlFRcHf803kVBIlkQA5zUpRjk5WKjRLZAbB87yQmL1a/Wa4EwC5vUy92TN+0NOt9rsI7RTSL/vya3XhM0VCxnauMJ83x/+ePxsKry99nTE9rankaxWOc4TY6lPX/y+mwzSQ==", "d648e740b220cc060a7593d1988ae01b": "s+PPdxVxGtJ0YdHvLorJ2wKeP1JqbwMNsjAazVBVNwgtGXRojFaNFw5LHWhNCY8ao0rYvOCuEW/1qPmzEr6U/fY67O3fv3WHCdTnpGZeA7uKTgInoWuQgRSVekOR7q58o5WPZA8gSpacFCKS+5hMBc8x+qihk+CFmiB7dfnKH7UQbFnMZF0NYcqv+sAVOA==", "82944e914d023d652808756423e606ea": "z/IGCYgWzUN2KD8C9osve2aytq9uz9wQMxQ51jZHRy7IIXeYguZLGoU7oH2PeVaXy2C+vt4M+mLGB6ca9om1iyeuhPHHol1rp0ysPFut0/9DhrZw2+M8v8/X5+ZCKdu03uALPExcvRsdg+vKikwh845IyMijKZTXdm9l+1Y=", "eaa3d69959ef65a6e6b636b7b2e40bfa": "THyutYi/WPGpvTpX/ziqRo3hbXT3FOJy3i14aYlXyv/gZfI+xtJS7299rlOsgX4KJguIEnvOpnXVcWB46hgf7acuhFJxF6uz7zhehXiFdGiw+hSQMRs/hRWFOc01XPh2Bwa5CEPceJthKKOcgT2zvcwPkrIlEttnxeaBcow="}}</script>
+<script id="app">
+const SHELL=`<header class="hd"><div class="in hd-in">
+  <a class="logo" href="#accueil"><img id="logo-img" alt=""><span>Glow by Anita</span></a>
+  <a class="pill" href="#contact">Devis gratuit</a>
+</div>
+<nav class="tabbar" aria-label="Rubriques du site"><div class="in" id="nav">
+  <a href="#accueil">Accueil</a><a href="#realisations">Réalisations</a><a href="#boutique">Boutique</a><a href="#tarifs">Tarifs &amp; zone</a><a href="#fidelite">Fidélité</a><a href="#cadeau">Carte cadeau</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+</div></nav></header>
+<div class="admin-bar" id="admin-bar" hidden><div class="in">
+  <span>Mode gestion : touchez « Modifier » ou « + Ajouter ». Vos clientes ne voient pas ce bandeau.</span>
+  <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="gf-open" type="button" hidden>Cartes cadeaux</button><button class="btn" id="conf-open" type="button">Message de confirmation</button><button class="btn" id="admin-exit" type="button">Terminer</button></span>
+</div></div>
+<main>
+<div id="v-home">
+  <section class="hero in" id="accueil">
+    <svg viewBox="0 0 320 170" aria-hidden="true"><g fill="none" stroke="#b88a4e" stroke-width="2.6"><path d="M40 168 A120 120 0 0 1 280 168"/><path d="M72 168 A88 88 0 0 1 248 168"/><path d="M104 168 A56 56 0 0 1 216 168"/><path d="M136 168 A24 24 0 0 1 184 168"/></g><circle cx="34" cy="84" r="9" fill="#b88a4e"/><circle cx="46" cy="114" r="11" fill="#d9b3a9"/><circle cx="58" cy="150" r="15" fill="#a65a40"/><circle cx="80" cy="132" r="13" fill="#3a2a22"/></svg>
+    <p class="eyebrow">Décoration événementielle · Châtel-Guyon &amp; alentours</p>
+    <h1>Une arche, une ambiance, un souvenir.</h1>
+    <p class="lead">Glow by Anita conçoit et installe la décoration de vos anniversaires, mariages, baptêmes, baby showers et soirées, à Châtel-Guyon et dans tout le Puy-de-Dôme.</p>
+    <div class="ctas"><a class="btn" href="#contact">Demander mon devis</a><a class="btn alt" href="#boutique">Voir la boutique</a></div>
+    <p class="fine">Auto-entrepreneure locale · Réponse sous 24–48h</p>
+    <button class="manage" id="manage" type="button" hidden>Gérer mon site</button>
+  </section>
+  <section class="sec in" id="univers">
+    <p class="eyebrow">Pour quelle occasion</p>
+    <h2>Chaque événement a sa propre lumière.</h2>
+    <div class="univ" id="univ"></div>
+  </section>
+  <section class="sec in" id="apercu">
+    <p class="eyebrow">Réalisations</p>
+    <h2>Quelques exemples, en attendant les prochains.</h2>
+    <p class="eyebrow" style="color:var(--muted);font-size:1.05rem">Glow by Anita démarre : chaque événement vient enrichir cette galerie.</p>
+    <div class="gal" id="apercu-grid"></div>
+    <div class="ctas" style="margin-top:8px"><a class="btn alt" href="#realisations">Voir toutes mes réalisations</a></div>
+  </section>
+  <section class="sec in">
+    <p class="eyebrow">Par où commencer ?</p>
+    <h2>Trouvez ce que vous cherchez.</h2>
+    <div class="shortcuts">
+      <a class="sc" href="#boutique"><b>Boutique</b><span>Packs et matériel à l'unité, avec le prix tout de suite.</span><i>Louer →</i></a>
+      <a class="sc" href="#tarifs"><b>Tarifs &amp; zone</b><span>Packs, montage, livraison et frais de déplacement.</span><i>Voir les prix →</i></a>
+      <a class="sc" href="#realisations"><b>Réalisations</b><span>Les décors que j'ai déjà installés, en photos.</span><i>Regarder →</i></a>
+      <a class="sc" href="#fidelite"><b>Fidélité</b><span>Parrainage et Glow Points pour les clientes fidèles.</span><i>Découvrir →</i></a>
+      <a class="sc" href="#cadeau"><b>Carte cadeau</b><span>Le montant de votre choix, valable 1 an.</span><i>Offrir →</i></a>
+      <a class="sc" href="#faq"><b>FAQ</b><span>Réservation, livraison, montage : les réponses rapides.</span><i>Lire →</i></a>
+      <a class="sc" href="#contact"><b>Contact</b><span>Un devis gratuit, une question : réponse sous 48h.</span><i>M'écrire →</i></a>
+    </div>
+  </section>
+</div>
+<div id="v-tarifs" hidden>
+  <section class="sec in" id="tarifs-top">
+    <p class="eyebrow">Mes formules</p>
+    <h2>Des packs prêts à l'emploi.</h2>
+    <div class="packs" id="packs"></div>
+    <p class="fine">Besoin d'autre chose ? Chaque devis se personnalise selon votre événement. Tout mon matériel se loue aussi à l'unité dans la <a class="link" href="#boutique">boutique</a>.</p>
+    <div class="two">
+      <div class="box"><h3>Montage &amp; démontage</h3><p class="hint">En option, selon la taille de l'installation.</p>
+        <table><tbody>
+          <tr><td>Petit montage, installation rapide</td><td>30 €</td></tr>
+          <tr><td>Montage classique</td><td>50 €</td></tr>
+          <tr><td>Montage important, plusieurs éléments</td><td>70 – 100 €</td></tr>
+          <tr><td>Démontage simple</td><td>30 €</td></tr>
+          <tr><td>Démontage classique</td><td>50 €</td></tr>
+          <tr><td>Montage + démontage</td><td>80 – 130 €</td></tr>
+        </tbody></table></div>
+      <div class="box"><h3>Vous installez vous-même ?</h3>
+        <p class="hint" style="font-size:.98rem">Choisissez la <b>livraison seule</b> (frais de déplacement selon la zone), ou le <b>retrait gratuit au point de rendez-vous</b>. Je vous explique tout au moment de la remise du matériel.</p>
+        <a class="btn alt small" href="#boutique" style="align-self:flex-start">Composer mon panier</a></div>
+    </div>
+  </section>
+  <section class="sec in" id="zone">
+    <div class="zone">
+      <svg viewBox="0 0 80 90" width="66" height="74" aria-hidden="true"><circle cx="40" cy="34" r="27" fill="none" stroke="#d9b3a9" stroke-width="4"/><circle cx="40" cy="34" r="11" fill="#b88a4e"/><path d="M22 56 L40 86 L58 56" fill="#fbf3ed" stroke="#d9b3a9" stroke-width="4" stroke-linejoin="round"/></svg>
+      <h2>Basée à Châtel-Guyon, intervention dans tout le Puy-de-Dôme.</h2>
+      <p>Riom, Volvic, Combronde, Clermont-Ferrand, et au-delà : Glow by Anita se déplace dans tout le département. Frais de déplacement selon la distance :</p>
+      <table><tbody id="zone-t"></tbody></table>
+      <a class="link" href="#contact">Vérifier votre secteur →</a>
+    </div>
+    <div class="next"><p>Prête à composer votre décor ?</p><div class="ctas"><a class="btn small" href="#boutique">Aller à la boutique</a><a class="btn alt small" href="#contact">Demander un devis</a></div></div>
+  </section>
+</div>
+<div id="v-fid" hidden>
+  <section class="sec in" id="fidelite-top">
+    <p class="eyebrow">Le bouche-à-oreille, ça se récompense.</p>
+    <div class="duo">
+      <div class="stat"><strong>+2 pts</strong><span>Glow Points pour vous, la marraine, quand votre filleule réserve</span></div>
+      <div class="stat" style="background:var(--t1)"><strong>−10 €</strong><span>de remise pour votre filleule, sur sa première prestation</span></div>
+    </div>
+    <p class="eyebrow" style="margin-top:22px">Glow Rewards</p>
+    <h2>Votre fidélité mérite de briller.</h2>
+    <p class="lead">Chaque réservation, chaque prestation partagée en photo fait grandir vos avantages.</p>
+    <div class="adm" id="rw-admin" hidden>
+      <div class="adm-h"><h3>Espace Anita · mes clientes</h3><button class="btn gold small" type="button" id="rw-new">+ Nouvelle cliente</button></div>
+      <input class="field" id="rw-search" type="search" placeholder="Rechercher un prénom ou un code" autocomplete="off">
+      <p class="hint" id="rw-adm-msg"></p>
+      <div class="cl" id="rw-clients"></div>
+      <p class="hint">Seule vous voyez cette liste. Chaque cliente voit sa carte en tapant son prénom et son nom.</p>
+    </div>
+    <div class="rwc" id="rw-card">
+      <span class="label">Mes Glow Points</span>
+      <h3 id="rw-title">Voir mes points</h3>
+      <form id="rw-form" novalidate>
+        <label class="lbl" for="rw-code">Votre prénom et nom</label>
+        <input id="rw-code" class="field" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="60" placeholder="ex. Julie Martin" style="text-transform:none;letter-spacing:normal">
+        <span class="hint">Ou votre code fidélité, si Anita vous en a donné un.</span>
+        <p class="err" id="rw-err" hidden></p>
+        <button class="btn" type="submit" id="rw-go">Voir mes points</button>
+      </form>
+      <div class="rw-res" id="rw-res" hidden></div>
+      <button class="anita" id="rw-anita" type="button" hidden>Espace Anita</button>
+    </div>
+    <div class="two">
+      <div class="box"><span class="label">Comment cumuler vos points</span><ul class="rw">
+        <li><span>Réserver une prestation</span><b>+1 pt</b></li>
+        <li><span>Prestation de plus de 150 €</span><b>+1 pt</b></li>
+        <li><span>Parrainer une nouvelle cliente qui réserve</span><b>+2 pts</b></li>
+        <li><span>Poster une photo de votre décoration et nous taguer</span><b>+1 pt</b></li>
+        <li><span>Réserver une nouvelle prestation dans les 6 mois</span><b>+1 pt</b></li></ul></div>
+      <div class="box"><span class="label">Vos récompenses</span><ul class="rw">
+        <li><span>−10 € sur votre prochaine prestation</span><b>3 pts</b></li>
+        <li><span>−25 € sur votre prochaine prestation</span><b>5 pts</b></li>
+        <li><span>Une option offerte (rideau, personnalisation…)</span><b>7 pts</b></li>
+        <li><span>−50 € sur votre prochaine prestation</span><b>10 pts</b></li></ul></div>
+    </div>
+    <p class="hint">Le parrainage fait aussi gagner des Glow Points à la marraine. Points valables à vie, non cumulables avec d'autres offres, non échangeables contre de l'argent.</p>
+    <div class="next"><p>Une amie organise un événement ?</p><a class="btn small" href="#contact">Me contacter</a></div>
+  </section>
+</div>
+<div id="v-cadeau" hidden>
+  <section class="sec in" id="cadeau-top">
+    <p class="eyebrow">Carte cadeau</p>
+    <h2>Offrez un moment qui brille.</h2>
+    <p class="lead">Noël, Saint-Valentin, fête des mères, anniversaire… Offrez une carte cadeau Glow by Anita du montant de votre choix, à utiliser sur les packs, la location de matériel et la décoration.</p>
+    <div class="gift-wrap">
+      <div class="gcard-zone"><div class="gcard" aria-hidden="true"><span class="rib"></span><span class="gc-brand">GLOW BY ANITA</span><span class="gc-t">Carte<i>cadeau</i></span><svg viewBox="0 0 100 52"><g fill="none" stroke-width="3"><path d="M4 50 A46 46 0 0 1 96 50" stroke="#fbf3ed"/><path d="M18 50 A32 32 0 0 1 82 50" stroke="#b88a4e"/><path d="M32 50 A18 18 0 0 1 68 50" stroke="#fbf3ed"/></g></svg><span class="gc-valid">Valable 1 an</span><span class="gc-amt" id="gc-amt">50 €</span></div></div>
+      <div class="box form">
+        <h3>Je compose ma carte</h3>
+        <div class="group"><span class="lbl">Montant</span><div class="amts" id="gc-amts"></div></div>
+        <div class="group" id="gc-other-g" hidden><label class="lbl" for="gc-other">Votre montant (€)</label><input id="gc-other" class="field" type="number" min="20" step="1" inputmode="numeric" placeholder="À partir de 20 €"></div>
+        <div class="group"><label class="lbl" for="gc-occ">Occasion</label><select id="gc-occ" class="field"></select></div>
+        <div class="group"><label class="lbl" for="gc-from">De la part de</label><input id="gc-from" class="field" maxlength="60" placeholder="ex. Julie"></div>
+        <div class="group"><label class="lbl" for="gc-to">Pour</label><input id="gc-to" class="field" maxlength="60" placeholder="ex. Maman"></div>
+        <div class="group"><label class="lbl" for="gc-msg">Petit mot sur la carte (facultatif)</label><textarea id="gc-msg" class="field" maxlength="300" style="min-height:80px" placeholder="ex. Joyeux Noël ! Pour ta prochaine fête…"></textarea></div>
+        <div class="group"><label class="lbl" for="gc-mail">Votre e-mail</label><input id="gc-mail" class="field" type="email" autocomplete="email" maxlength="80" placeholder="ex. julie@gmail.com"></div>
+        <div class="group"><span class="lbl">Où envoyer la carte ?</span><div class="seg" id="gc-dest"></div></div>
+        <div class="group" id="gc-tomail-g" hidden><label class="lbl" for="gc-tomail">E-mail de la personne qui la reçoit</label><input id="gc-tomail" class="field" type="email" maxlength="80" placeholder="ex. maman@gmail.com"></div>
+        <p class="err" id="gc-err" hidden></p>
+        <a class="btn" id="gc-send" href="/carte-cadeau/">Commander ma carte cadeau</a>
+        <p class="hint">Vous payez ensuite en ligne, en toute sécurité (Stripe). Juste après le paiement, la carte part toute seule par e-mail avec son code, à vous ou directement à la personne.</p>
+      </div>
+    </div>
+    <div class="two">
+      <div class="box"><span class="label">Comment ça marche</span><ol class="steps">
+        <li>Choisissez le montant et l'occasion, puis payez en ligne.</li>
+        <li>Après le paiement, la carte arrive par e-mail avec son code, à vous ou directement à la personne.</li>
+        <li>La personne réserve sa prestation et donne son code : le montant est déduit, en une seule fois.</li></ol></div>
+      <div class="box"><span class="label">Bon à savoir</span><ul class="rw">
+        <li><span>Montant</span><b>au choix, dès 20 €</b></li>
+        <li><span>Validité</span><b>1 an après l'achat</b></li>
+        <li><span>Utilisable sur</span><b>packs, location, déco</b></li>
+        <li><span>Utilisation</span><b>en une fois</b></li></ul></div>
+    </div>
+    <div class="rwc" id="gv">
+      <span class="label">Vous avez reçu une carte ?</span>
+      <h3>Voir ma carte cadeau</h3>
+      <form id="gv-form" novalidate>
+        <label class="lbl" for="gv-code">Votre code (dans l'e-mail)</label>
+        <input id="gv-code" class="field" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ex. CADEAU-AB12CD">
+        <p class="err" id="gv-err" hidden></p>
+        <button class="btn" type="submit" id="gv-go">Voir ma carte</button>
+      </form>
+      <div class="rw-res" id="gv-res" hidden></div>
+    </div>
+    <div class="next"><p>Une question sur la carte cadeau ?</p><a class="btn small" href="#contact">Me contacter</a></div>
+  </section>
+</div>
+<div id="v-faq" hidden>
+  <section class="sec in">
+    <p class="eyebrow">Questions fréquentes</p>
+    <h2>Tout ce qu'on me demande souvent.</h2>
+    <div class="faq" id="faq-list"></div>
+    <div class="next"><p>Vous ne trouvez pas votre réponse ?</p><a class="btn small" href="#contact">Me poser la question</a></div>
+  </section>
+</div>
+<div id="v-contact" hidden>
+  <section class="sec in" id="contact-top">
+    <p class="eyebrow">Réservation</p>
+    <h2>On en parle ?</h2>
+    <p class="lead">Décrivez votre date, votre lieu et votre thème : réponse sous 24 à 48h avec un devis gratuit.</p>
+    <div class="contact">
+      <div class="box form" id="msg">
+        <h3>Écrivez-moi</h3>
+        <div class="group"><span class="lbl">Votre demande</span><div class="seg one" id="msg-type"></div></div>
+        <div class="group"><label class="lbl" for="msg-date">Date de l'événement (si vous la connaissez)</label><input type="date" id="msg-date"></div>
+        <div class="group"><label class="lbl" for="msg-text">Votre message</label><textarea id="msg-text" class="field" maxlength="1500" placeholder="Type d'événement, lieu, nombre d'invités, thème, couleurs, ce que vous imaginez…"></textarea></div>
+        <p class="err" id="msg-err" hidden></p>
+        <a class="btn" id="msg-send" href="#" target="_blank" rel="noopener">Envoyer mon message</a>
+        <p class="hint">Le formulaire s'ouvre avec votre message déjà rempli : ajoutez vos coordonnées et envoyez.</p>
+      </div>
+      <div class="depo">
+        <span class="label">Déjà convenu avec moi ?</span>
+        <p>Pour une réservation à partir de 50 €, validez-la avec l'<b>acompte de 30 €</b>, déduit du montant total.</p>
+        <a class="btn gold" href="https://buy.stripe.com/8x28wIehTgLcdPDa5vawo00" target="_blank" rel="noopener">Payer mon acompte de 30 €</a>
+        <p class="hint">Paiement sécurisé par Stripe.</p>
+      </div>
+      <div class="box">
+        <h3>Ou directement</h3>
+        <div class="ctas"><a class="btn alt small" href="https://www.instagram.com/glowby_anita/" target="_blank" rel="noopener">Instagram</a><a class="btn alt small" href="https://wa.me/33638858986" target="_blank" rel="noopener">WhatsApp</a></div>
+        <div class="coord">
+          <div class="row"><span>glowbyanita9@gmail.com</span><button class="copy" type="button" data-copy="glowbyanita9@gmail.com">Copier</button></div>
+          <div class="row"><span>06 38 85 89 86</span><button class="copy" type="button" data-copy="06 38 85 89 86">Copier</button></div>
+        </div>
+        <p class="hint">Zone d'intervention : Châtel-Guyon et tout le Puy-de-Dôme, voir la <a class="link" href="#zone">grille des frais</a>.</p>
+        <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px"><span class="lbl">Déjà cliente ?</span><a class="link" id="google" href="#" target="_blank" rel="noopener">Laissez un avis Google →</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="v-real" hidden>
+  <section class="sec in">
+    <p class="eyebrow">Mon travail</p>
+    <h2>Mes réalisations</h2>
+    <p class="lead">Arches, salles, tables : un aperçu des décors que j'ai installés. Touchez une photo pour voir toutes les images de l'événement.</p>
+    <div class="chips" id="real-f"></div>
+    <div class="gal" id="real-grid"></div>
+    <div class="custom"><strong>Un décor vous plaît ?</strong><p>Je peux le refaire à vos couleurs, avec votre thème ou un prénom.</p><a class="btn small" href="#contact" style="align-self:flex-start">Demander mon devis</a></div>
+  </section>
+</div>
+<div id="v-shop" hidden>
+  <section class="sec in">
+    <p class="eyebrow">Boutique</p>
+    <h2>Louez en pack ou à l'unité.</h2>
+    <p class="lead">Ajoutez ce qu'il vous faut au panier : le prix s'affiche tout de suite, livraison et montage compris. Il ne reste qu'à réserver.</p>
+    <div class="tabs" id="shop-tabs" role="tablist" aria-label="Rubriques de la boutique"></div>
+    <div class="chips" id="shop-f" aria-label="Catégories"></div>
+    <div id="catalog"></div>
+    <div class="budget" id="budget"><p><b>Petit budget ?</b> Composez votre décor pièce par pièce, dès 4 € l'article, et récupérez le matériel gratuitement au point de RDV.</p><button class="btn alt small" type="button" id="budget-go">Voir à l'unité</button></div>
+    <div class="custom"><strong>Vous ne trouvez pas ce qu'il vous faut ?</strong><p>La boutique ne montre qu'une partie de mon matériel. Pour un devis personnalisé, une question ou une commande sur mesure, écrivez-moi.</p><a class="btn alt small" href="#contact" style="align-self:flex-start">M'écrire un message</a></div>
+  </section>
+</div>
+</main>
+<footer class="ft"><div class="in">
+  <strong>Glow by Anita</strong>
+  <span>Décoration événementielle &amp; location de mobilier · Châtel-Guyon (63)</span>
+  <span>Auto-entrepreneur · SIRET 993 084 664</span>
+  <span>glowbyanita9@gmail.com · 06 38 85 89 86 · <a class="link" href="https://www.instagram.com/glowby_anita/" target="_blank" rel="noopener">Instagram @glowby_anita</a></span>
+</div></footer>
+<div class="bar" id="bar" hidden><div class="bar-in">
+  <div class="total"><span id="bar-count">Panier vide</span><strong id="bar-total">0 €</strong></div>
+  <button class="btn" id="open-cart" type="button">Voir mon panier</button>
+</div></div>
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cart-h">
+    <div class="sheet-h"><h2 id="cart-h">Mon panier</h2><button class="x" id="close-cart" type="button" aria-label="Fermer">✕</button></div>
+    <div class="lines" id="lines"></div>
+    <div class="sugg" id="sugg" hidden></div>
+    <div class="group"><label class="lbl" for="date">Date de l'événement</label><input type="date" id="date"></div>
+    <div class="group"><span class="lbl">Livraison &amp; installation</span><div class="seg" id="svc"></div></div>
+    <div class="group" id="dist-g"><label class="lbl" for="dist">Distance depuis Châtel-Guyon</label><select id="dist"></select></div>
+    <table><tbody id="recap"></tbody></table>
+    <p class="hint" id="note"></p>
+    <div class="actions">
+      <a class="btn alt" id="ask-quote" href="#" target="_blank" rel="noopener">Demander un devis</a>
+      <a class="btn" id="book" href="#" target="_blank" rel="noopener">Réserver</a>
+    </div>
+    <p class="hint">Le formulaire s'ouvre avec votre panier déjà rempli. Ajoutez vos coordonnées et l'adresse de l'événement, puis envoyez : je confirme la disponibilité et le prix exact sous 48h.</p>
+    <div class="depo" id="depo">
+      <span class="label">Et le paiement ?</span>
+      <p><b>Je vérifie la disponibilité</b> et je vous envoie le prix exact, déplacement compris, avec le lien de paiement sous 48h.</p>
+      <p class="hint">Vous pourrez alors tout régler en ligne, ou bloquer votre date avec un acompte de 30 € (à partir de 50 €) et payer le solde le jour J. Rien n'est à payer pour l'instant.</p>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="lb" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lb-h">
+    <div class="sheet-h"><div><h2 id="lb-h"></h2><span class="label" id="lb-type"></span></div><button class="x" id="lb-close" type="button" aria-label="Fermer">✕</button></div>
+    <p class="hint" id="lb-desc"></p>
+    <div class="lb-photos" id="lb-photos"></div>
+    <a class="btn" href="#contact" id="lb-cta">Je veux un décor comme ça</a>
+  </div>
+</div>
+<div class="scrim" id="ed-scrim" hidden>
+  <form class="sheet" id="ed" novalidate>
+    <div class="sheet-h"><h2 id="ed-h">Nouvel article</h2><button class="x" id="ed-close" type="button" aria-label="Fermer">✕</button></div>
+    <div class="thumbs"><div class="t"><div class="ph" id="ed-prev"></div></div>
+      <div class="group" style="flex:1;min-width:180px"><label class="lbl" for="ed-photo">Photo</label><input id="ed-photo" class="field" type="file" accept="image/*"><span class="hint" id="ed-photo-h"></span></div></div>
+    <div class="group"><label class="lbl" for="ed-name">Nom</label><input id="ed-name" class="field" maxlength="70" placeholder="ex. Enceinte Bluetooth"></div>
+    <div class="row2">
+      <div class="group"><label class="lbl" for="ed-cat">Catégorie</label><select id="ed-cat" class="field"></select></div>
+      <div class="group" id="ed-newcat-g" hidden><label class="lbl" for="ed-newcat">Nom de la catégorie</label><input id="ed-newcat" class="field" maxlength="40" placeholder="ex. Son"></div>
+    </div>
+    <div class="row2">
+      <div class="group"><label class="lbl" for="ed-price">Prix (€)</label><input id="ed-price" class="field" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div class="group"><label class="lbl" for="ed-max">Quantité dispo</label><input id="ed-max" class="field" type="number" min="1" step="1" inputmode="numeric" value="1"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="ed-unit"> Prix à l'unité (la cliente peut en prendre plusieurs)</label>
+    <div class="group"><label class="lbl" for="ed-desc">Description</label><textarea id="ed-desc" class="field" maxlength="400" placeholder="Taille, couleur, ce qui est inclus… Pour un pack, un élément par ligne."></textarea></div>
+    <div class="group" id="ed-badge-g"><label class="lbl" for="ed-badge">Étiquette (facultatif)</label><input id="ed-badge" class="field" maxlength="24" placeholder="ex. Le plus complet, Nouveau"></div>
+    <label class="check"><input type="checkbox" id="ed-hidden"> Masquer pour l'instant (non visible par les clientes)</label>
+    <p class="err" id="ed-err" hidden></p>
+    <div class="confirm" id="ed-confirm" hidden><span>Supprimer définitivement cet article ?</span>
+      <div class="actions"><button class="btn danger" type="button" id="ed-del-yes">Oui, supprimer</button><button class="btn alt" type="button" id="ed-del-no">Annuler</button></div></div>
+    <div class="actions"><button class="btn" type="submit" id="ed-save">Enregistrer</button><button class="btn danger" type="button" id="ed-del">Supprimer</button></div>
+    <p class="hint">Après l'enregistrement, le site se met à jour pour tout le monde en quelques secondes.</p>
+  </form>
+</div>
+<div class="scrim" id="ev-scrim" hidden>
+  <form class="sheet" id="ev" novalidate>
+    <div class="sheet-h"><h2 id="ev-h">Nouvelle réalisation</h2><button class="x" id="ev-close" type="button" aria-label="Fermer">✕</button></div>
+    <div class="group"><span class="lbl">Photos (la première sert de couverture)</span><div class="thumbs" id="ev-thumbs"></div>
+      <input id="ev-photo" class="field" type="file" accept="image/*" multiple><span class="hint" id="ev-photo-h"></span></div>
+    <div class="group"><label class="lbl" for="ev-title">Titre</label><input id="ev-title" class="field" maxlength="80" placeholder="ex. Baby shower — thème nuage"></div>
+    <div class="group"><label class="lbl" for="ev-type">Type d'événement</label><select id="ev-type" class="field"></select></div>
+    <div class="group"><label class="lbl" for="ev-desc">Description (facultatif)</label><textarea id="ev-desc" class="field" maxlength="400" placeholder="Couleurs, matériel utilisé, lieu…"></textarea></div>
+    <label class="check"><input type="checkbox" id="ev-hidden"> Masquer pour l'instant</label>
+    <p class="err" id="ev-err" hidden></p>
+    <div class="confirm" id="ev-confirm" hidden><span>Supprimer définitivement cette réalisation ?</span>
+      <div class="actions"><button class="btn danger" type="button" id="ev-del-yes">Oui, supprimer</button><button class="btn alt" type="button" id="ev-del-no">Annuler</button></div></div>
+    <div class="actions"><button class="btn" type="submit" id="ev-save">Enregistrer</button><button class="btn danger" type="button" id="ev-del">Supprimer</button></div>
+    <p class="hint">Les nouvelles réalisations apparaissent en premier, sur l'accueil et dans « Réalisations ».</p>
+  </form>
+</div>
+<div class="scrim" id="fq-scrim" hidden>
+  <form class="sheet" id="fq" novalidate>
+    <div class="sheet-h"><h2 id="fq-h">Nouvelle question</h2><button class="x" id="fq-close" type="button" aria-label="Fermer">✕</button></div>
+    <div class="group"><label class="lbl" for="fq-q">Question</label><input id="fq-q" class="field" maxlength="140" placeholder="ex. Faut-il verser un acompte ?"></div>
+    <div class="group"><label class="lbl" for="fq-a">Réponse</label><textarea id="fq-a" class="field" maxlength="900" style="min-height:150px"></textarea></div>
+    <label class="check"><input type="checkbox" id="fq-hidden"> Masquer pour l'instant</label>
+    <p class="err" id="fq-err" hidden></p>
+    <div class="confirm" id="fq-confirm" hidden><span>Supprimer définitivement cette question ?</span>
+      <div class="actions"><button class="btn danger" type="button" id="fq-del-yes">Oui, supprimer</button><button class="btn alt" type="button" id="fq-del-no">Annuler</button></div></div>
+    <div class="actions"><button class="btn" type="submit" id="fq-save">Enregistrer</button><button class="btn danger" type="button" id="fq-del">Supprimer</button></div>
+  </form>
+</div>
+<div class="scrim" id="cl-scrim" hidden>
+  <form class="sheet" id="cl" novalidate>
+    <div class="sheet-h"><h2 id="cl-h">Nouvelle cliente</h2><button class="x" id="cl-close" type="button" aria-label="Fermer">✕</button></div>
+    <div class="group"><label class="lbl" for="cl-name">Prénom et nom (ce que la cliente tapera)</label><input id="cl-name" class="field" maxlength="60" placeholder="ex. Julie Martin"></div>
+    <div class="group" id="cl-code-g"><label class="lbl" for="cl-code">Code fidélité</label><input id="cl-code" class="field" maxlength="24" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.1em">
+      <span class="hint">Facultatif : la cliente se connecte avec son prénom et son nom. Si elle avait un code dans l'ancienne app, tapez-le ici pour qu'elle puisse aussi l'utiliser.</span></div>
+    <div class="code-box" id="cl-code-box" hidden><span id="cl-code-v"></span><button class="copy" type="button" id="cl-copy">Copier</button></div>
+    <div class="group"><label class="lbl" for="cl-note">Note (visible par vous seule)</label><input id="cl-note" class="field" maxlength="120" placeholder="ex. téléphone, Instagram, événement…"></div>
+    <div class="group"><span class="lbl">Points actuels : <b id="cl-pts">0</b></span><span class="hint" id="cl-exp"></span></div>
+    <div class="group"><span class="lbl">Ajouter des points</span><div class="quick" id="cl-earn"></div></div>
+    <div class="group"><span class="lbl">Utiliser une récompense</span><div class="quick" id="cl-spend"></div></div>
+    <div class="row2">
+      <div class="group"><label class="lbl" for="cl-custom">Autre (+ ou −)</label><input id="cl-custom" class="field" type="number" step="1" inputmode="numeric" placeholder="ex. 3 ou -2"></div>
+      <div class="group"><label class="lbl" for="cl-date">Date</label><input id="cl-date" type="date"></div>
+    </div>
+    <button class="btn alt small" type="button" id="cl-custom-add" style="align-self:flex-start">Ajouter cette ligne</button>
+    <div class="pend" id="cl-pend" hidden></div>
+    <div class="group"><span class="lbl">Historique</span><ul class="hist" id="cl-hist"></ul></div>
+    <p class="err" id="cl-err" hidden></p>
+    <div class="confirm" id="cl-confirm" hidden><span>Supprimer définitivement cette cliente et ses points ?</span>
+      <div class="actions"><button class="btn danger" type="button" id="cl-del-yes">Oui, supprimer</button><button class="btn alt" type="button" id="cl-del-no">Annuler</button></div></div>
+    <div class="actions"><button class="btn" type="submit" id="cl-save">Enregistrer</button><button class="btn danger" type="button" id="cl-del">Supprimer</button></div>
+    <p class="hint">À l'enregistrement, la carte de la cliente se met à jour sur le site en quelques secondes.</p>
+  </form>
+</div>
+<div class="scrim" id="cf-scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cf-h">
+    <div class="sheet-h"><h2 id="cf-h">Message de confirmation</h2><button class="x" id="cf-close" type="button" aria-label="Fermer">✕</button></div>
+    <p class="hint">Remplissez les cases : le message se prépare tout seul. Copiez-le et envoyez-le à votre cliente (WhatsApp, SMS, e-mail, Instagram).</p>
+    <div class="row2">
+      <div class="group"><label class="lbl" for="cf-name">Prénom de la cliente</label><input id="cf-name" class="field" maxlength="40" placeholder="ex. Julie"></div>
+      <div class="group"><label class="lbl" for="cf-date">Date de l'événement</label><input id="cf-date" type="date"></div>
+    </div>
+    <div class="group"><label class="lbl" for="cf-detail">Ce qui est compris (facultatif)</label><textarea id="cf-detail" class="field" maxlength="500" style="min-height:80px" placeholder="ex. Pack arche + Pack lumière, livraison à Riom, montage"></textarea></div>
+    <div class="group"><label class="lbl" for="cf-total">Total exact, déplacement compris (€)</label><input id="cf-total" class="field" type="number" min="0" step="1" inputmode="decimal" placeholder="ex. 134"></div>
+    <div class="group"><label class="lbl" for="cf-link">Lien Stripe du montant total</label><input id="cf-link" class="field" type="url" placeholder="https://buy.stripe.com/..."><span class="hint">Créez-le dans Stripe (Liens de paiement) au montant exact, puis collez-le ici. Sans lien, le message propose seulement l'acompte (ou le paiement le jour J sous 50 €).</span></div>
+    <div class="group"><span class="lbl">Aperçu du message</span><textarea id="cf-out" class="field" readonly style="min-height:240px"></textarea></div>
+    <div class="actions"><button class="btn" type="button" id="cf-copy">Copier le message</button><a class="btn alt" id="cf-wa" href="#" target="_blank" rel="noopener">Ouvrir WhatsApp</a></div>
+  </div>
+</div>
+<div class="scrim" id="gf-scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gf-h">
+    <div class="sheet-h"><h2 id="gf-h">Cartes cadeaux</h2><button class="x" id="gf-close" type="button" aria-label="Fermer">✕</button></div>
+    <div id="gf-home" style="display:flex;flex-direction:column;gap:12px">
+      <p class="hint">Quand une cliente a payé, créez sa carte ici. Le site lui donne un code, puis vous envoyez l'e-mail en un geste.</p>
+      <button class="btn gold" type="button" id="gf-new">+ Nouvelle carte cadeau</button>
+      <p class="hint" id="gf-info"></p>
+      <div class="cl" id="gf-list"></div>
+    </div>
+    <form id="gf-form" novalidate hidden style="display:flex;flex-direction:column;gap:12px">
+      <div class="row2">
+        <div class="group"><label class="lbl" for="gf-amt">Montant payé (€)</label><input id="gf-amt" class="field" type="number" min="1" step="1" inputmode="numeric"></div>
+        <div class="group"><label class="lbl" for="gf-occ">Occasion</label><select id="gf-occ" class="field"></select></div>
+      </div>
+      <div class="row2">
+        <div class="group"><label class="lbl" for="gf-from">De la part de</label><input id="gf-from" class="field" maxlength="60"></div>
+        <div class="group"><label class="lbl" for="gf-to">Pour</label><input id="gf-to" class="field" maxlength="60"></div>
+      </div>
+      <div class="group"><label class="lbl" for="gf-msg">Petit mot (facultatif)</label><textarea id="gf-msg" class="field" maxlength="300" style="min-height:70px"></textarea></div>
+      <div class="group"><label class="lbl" for="gf-mail">E-mail où envoyer la carte</label><input id="gf-mail" class="field" type="email" maxlength="80" placeholder="Celui de l'acheteur ou de la personne qui la reçoit"></div>
+      <p class="hint">Copiez ces infos depuis la demande Jotform. La carte sera valable 1 an à partir d'aujourd'hui.</p>
+      <p class="err" id="gf-err" hidden></p>
+      <div class="actions"><button class="btn" type="submit" id="gf-save">Créer la carte</button><button class="btn alt" type="button" id="gf-cancel">Annuler</button></div>
+    </form>
+    <div id="gf-done" hidden style="display:flex;flex-direction:column;gap:12px">
+      <div class="code-box"><span id="gf-code"></span><button class="copy" type="button" id="gf-copycode">Copier</button></div>
+      <p class="pend" id="gf-status"></p>
+      <div class="group"><span class="lbl">E-mail à envoyer</span><textarea id="gf-out" class="field" readonly style="min-height:220px"></textarea></div>
+      <div class="actions"><a class="btn" id="gf-send" href="#">Envoyer l'e-mail</a><button class="btn alt" type="button" id="gf-copy">Copier le texte</button></div>
+      <p class="err" id="gf-err2" hidden></p>
+      <div class="actions"><button class="btn alt" type="button" id="gf-used">Marquer comme utilisée</button><button class="btn danger" type="button" id="gf-del">Supprimer</button></div>
+      <button class="btn alt small" type="button" id="gf-back" style="align-self:flex-start">← Toutes les cartes</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>`;
+document.body.insertAdjacentHTML("beforeend",SHELL);
+
+const RESET=":root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}";
+const FORM="https://form.jotform.com/263056301172043";
+const B="/img/";
+const DATA=JSON.parse(document.getElementById("data").textContent);
+DATA.events=DATA.events||[];DATA.site=DATA.site||{};DATA.faq=DATA.faq||[];
+const UNIV=[["Anniversaires","Arches, chiffres géants, table à gourmandises.","t1"],["Mariages","Cérémonie, cocktail, coin photo.","t2"],["Baptêmes","Douceur pastel, ballons organiques.","t3"],["Baby showers","Reveal, thème, décor personnalisé.","t4"],["Gender reveals","Le grand moment, mis en scène.","t4"],["Soirées & cocktails","Mange-debout, lumières, ambiance.","t1"],["Événements pro","Lancements, séminaires, stands.","t2"],["Sur mesure","Une idée précise ? On en discute.","t3"]];
+const DIST=[["Jusqu'à 10 km",0],["10 à 20 km",10],["20 à 30 km",20],["30 à 40 km",30],["40 à 50 km",40],["50 à 60 km",50],["60 à 80 km",65],["Au-delà de 80 km",null]];
+const SVC=[
+  {id:"rdv",name:"Je récupère le matériel",note:"point de RDV · gratuit",price:0,delivery:false},
+  {id:"liv",name:"Livraison seule",note:"selon distance",price:0,delivery:true},
+  {id:"mont",name:"Livraison + montage",note:"montage dès 30 €",price:30,delivery:true},
+  {id:"full",name:"Montage + démontage",note:"dès 80 €",price:80,delivery:true}
+];
+const MSG=[["Demande de devis","Un devis personnalisé"],["Question","Une question, plus de détails"],["Commande sur mesure","Une commande sur mesure"]];
+const $=id=>document.getElementById(id);
+const eur=n=>(+n).toLocaleString("fr-FR")+" €";
+const byId=()=>Object.fromEntries(DATA.items.map(i=>[i.id,i]));
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+let cart={},svc="liv",dist=0,date="",view="home",shopTab="packs",filter=null,realF="Tous",admin=false,canEdit=false,artifactNs=null,assetsNs=null,editing=null,pendingPhoto=null,evEditing=null,evPhotos=[],busy=false,msgType=MSG[0][0];
+try{const s=JSON.parse(localStorage.getItem("glow-cart")||"{}");const m=byId();if(s.cart)cart=Object.fromEntries(Object.entries(s.cart).filter(([k,v])=>m[k]&&!m[k].hidden&&v>0).map(([k,v])=>[k,Math.min(v,m[k].max)]));if(s.svc)svc=s.svc;if(s.dist!=null&&DIST[s.dist])dist=s.dist}catch(e){}
+function save(){try{localStorage.setItem("glow-cart",JSON.stringify({cart,svc,dist}))}catch(e){}}
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2400)}
+function visible(){return DATA.items.filter(i=>admin||!i.hidden)}
+function visEvents(){return DATA.events.filter(e=>admin||!e.hidden)}
+
+function photo(it){const d=el("div","ph");
+  if(it.photo){const g=el("img","bgimg");g.src=B+it.photo;g.alt="";g.loading="lazy";g.setAttribute("aria-hidden","true");
+    const i=el("img");i.src=B+it.photo;i.alt=it.name||"";i.loading="lazy";i.onerror=()=>{d.textContent=(it.name||"?").charAt(0)};d.append(g,i)}else d.textContent=(it.name||"?").charAt(0);return d}
+function qtyCtl(it){
+  const w=el("div","qty");const n=cart[it.id]||0;
+  const m=el("button",null,"−");m.type="button";m.setAttribute("aria-label","Retirer : "+it.name);m.onclick=()=>setQty(it.id,n-1);
+  const o=el("output",null,n);
+  const p=el("button",null,"+");p.type="button";p.setAttribute("aria-label","Ajouter : "+it.name);p.disabled=n>=it.max;p.onclick=()=>setQty(it.id,n+1);
+  w.append(m,o,p);return w}
+function setQty(id,n){const it=byId()[id];n=Math.max(0,Math.min(it.max,n));if(n)cart[id]=n;else delete cart[id];
+  if(n===it.max&&it.max>1)toast("Maximum disponible : "+it.max);save();render()}
+function buyCtl(it){
+  if(admin){const e=el("button","add","Modifier");e.type="button";e.onclick=()=>openEditor(it);return e}
+  if(cart[it.id])return qtyCtl(it);
+  const a=el("button","add","Ajouter au panier");a.type="button";a.onclick=()=>{setQty(it.id,1);toast(it.name+" ajouté au panier")};return a}
+function descEl(text){const lines=(text||"").split("\n").map(s=>s.trim()).filter(Boolean);if(!lines.length)return null;
+  const d=el("div","desc");
+  if(lines.length>1){const ul=el("ul");lines.forEach(x=>ul.appendChild(el("li",null,x)));d.appendChild(ul)}else d.textContent=lines[0];return d}
+
+/* ---------- Accueil ---------- */
+function renderUniv(){const g=$("univ");g.textContent="";UNIV.forEach(([n,d,t])=>{const c=el("div","tile "+t);c.append(el("h3",null,n),el("p",null,d));g.appendChild(c)})}
+function renderPacks(){const g=$("packs");g.textContent="";
+  visible().filter(i=>i.cat==="packs").forEach(it=>{
+    const c=el("article","pack"+(it.badge?" best":"")+(it.hidden?" off":""));
+    if(it.badge)c.appendChild(el("span","badge",it.badge));
+    else if(it.hidden)c.appendChild(el("span","badge","Masqué"));
+    c.append(el("h3",null,it.name),el("div","amount",eur(it.price)));
+    const lines=(it.desc||"").split("\n").map(s=>s.trim()).filter(Boolean);
+    if(lines.length){const ul=el("ul");lines.forEach(x=>ul.appendChild(el("li",null,x)));c.appendChild(ul)}
+    const f=el("div","foot");f.appendChild(buyCtl(it));c.appendChild(f);g.appendChild(c)});
+  if(admin){const n=el("button","add-pack","+ Ajouter un pack");n.type="button";n.onclick=()=>openEditor(null,"packs");g.appendChild(n)}}
+function evCard(ev){
+  const f=el("figure","ev"+(ev.hidden?" off":""));f.style.margin="0";
+  const b=el("button","ev-open");b.type="button";b.setAttribute("aria-label","Voir les photos : "+ev.title);
+  if(ev.photos&&ev.photos.length){const i=el("img");i.src=B+ev.photos[0];i.alt=ev.title;i.loading="lazy";b.appendChild(i);
+    if(ev.photos.length>1)b.appendChild(el("span","count",ev.photos.length+" photos"))}
+  else b.appendChild(el("div","ev-ph",(ev.title||"?").charAt(0)));
+  b.onclick=()=>openLightbox(ev);f.appendChild(b);
+  if(admin){const e=el("button","btn gold small edit","Modifier");e.type="button";e.onclick=()=>openEvEditor(ev);f.appendChild(e)}
+  const cap=el("figcaption",null,ev.title);cap.appendChild(el("small",null,(ev.hidden?"Masqué · ":"")+(ev.type||"")));f.appendChild(cap);return f}
+function addEvCard(){const n=el("button","add-card","+ Ajouter une réalisation");n.type="button";n.onclick=()=>openEvEditor(null);return n}
+function renderApercu(){const g=$("apercu-grid");g.textContent="";
+  const evs=visEvents().slice(0,3);evs.forEach(e=>g.appendChild(evCard(e)));
+  if(admin)g.appendChild(addEvCard());
+  if(!evs.length&&!admin)g.appendChild(el("p","empty","Les premières réalisations arrivent bientôt."))}
+
+/* ---------- Réalisations ---------- */
+function renderReal(){
+  const types=["Tous",...UNIV.map(u=>u[0]).filter(t=>visEvents().some(e=>e.type===t))];
+  if(!types.includes(realF))realF="Tous";
+  const f=$("real-f");f.textContent="";f.hidden=types.length<3;
+  types.forEach(t=>{const b=el("button","chip",t);b.type="button";b.setAttribute("aria-pressed",String(realF===t));b.onclick=()=>{realF=t;renderReal()};f.appendChild(b)});
+  const g=$("real-grid");g.textContent="";
+  if(admin)g.appendChild(addEvCard());
+  const evs=visEvents().filter(e=>realF==="Tous"||e.type===realF);
+  evs.forEach(e=>g.appendChild(evCard(e)));
+  if(!evs.length&&!admin)g.appendChild(el("p","empty","Aucune réalisation dans cette catégorie pour l'instant."))}
+function openLightbox(ev){$("lb-h").textContent=ev.title;$("lb-type").textContent=ev.type||"";
+  $("lb-desc").textContent=ev.desc||"";$("lb-desc").hidden=!ev.desc;
+  const P=$("lb-photos");P.textContent="";(ev.photos||[]).forEach((id,k)=>{const i=el("img");i.src=B+id;i.alt=ev.title+" — photo "+(k+1);i.loading="lazy";P.appendChild(i)});
+  $("lb").hidden=false;$("lb-close").focus()}
+$("lb-close").onclick=()=>$("lb").hidden=true;
+$("lb-cta").onclick=()=>{$("lb").hidden=true;const t=$("msg-text");if(!t.value.trim()){t.value="Bonjour, j'ai vu la réalisation « "+$("lb-h").textContent+" » et j'aimerais un décor dans ce style pour mon événement.";renderMsg()}};
+
+/* ---------- Boutique ---------- */
+function matCats(){return DATA.cats.filter(c=>c.id!=="packs"&&(admin||visible().some(i=>i.cat===c.id)))}
+function card(it){
+  const c=el("article","card"+(cart[it.id]?" in-cart":"")+(it.hidden?" off":""));
+  c.appendChild(photo(it));
+  if(it.hidden||it.badge)c.appendChild(el("span","tag",it.hidden?"Masqué":it.badge));
+  const b=el("div","body");const top=el("div","top");
+  const pr=el("span","price",eur(it.price));if(it.unit)pr.appendChild(el("small",null," l'unité"));
+  top.append(el("h3",null,it.name),pr);b.appendChild(top);
+  const d=descEl(it.desc);if(d)b.appendChild(d);
+  const ft=el("div","foot");ft.appendChild(el("span","stock",it.cat==="packs"?"":(it.max>1?it.max+" disponibles":"1 disponible")));
+  ft.appendChild(buyCtl(it));b.appendChild(ft);c.appendChild(b);return c}
+function renderShop(){
+  const t=$("shop-tabs");t.textContent="";
+  [["packs","Packs"],["materiel","À l'unité"]].forEach(([id,n])=>{const b=el("button","tab",n);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(shopTab===id));b.onclick=()=>{shopTab=id;renderShop()};t.appendChild(b)});
+  const used=matCats();if(!used.some(c=>c.id===filter))filter=used[0]?.id||null;
+  const f=$("shop-f");f.textContent="";f.hidden=shopTab!=="materiel";
+  used.forEach(c=>{const b=el("button","chip",c.name);b.type="button";b.setAttribute("aria-pressed",String(filter===c.id));b.onclick=()=>{filter=c.id;renderShop()};f.appendChild(b)});
+  $("budget").hidden=admin||shopTab!=="packs";
+  const m=$("catalog");m.textContent="";
+  DATA.cats.filter(c=>shopTab==="packs"?c.id==="packs":c.id===filter).forEach(c=>{
+    const its=visible().filter(i=>i.cat===c.id);if(!its.length&&!admin)return;
+    const s=el("section");s.setAttribute("aria-label",c.name);s.style.marginTop="18px";
+    s.appendChild(el("h3",null,c.name));if(c.sub)s.appendChild(el("p","hint",c.sub));
+    const g=el("div","grid");its.forEach(i=>g.appendChild(card(i)));
+    if(admin){const n=el("button","new-card","+ Ajouter dans « "+c.name+" »");n.type="button";n.onclick=()=>openEditor(null,c.id);g.appendChild(n)}
+    s.appendChild(g);m.appendChild(s)});
+  if(admin&&shopTab==="materiel"){const n=el("button","btn alt small","+ Nouvelle catégorie / article");n.type="button";n.style.marginTop="16px";n.onclick=()=>openEditor(null,"__new");m.appendChild(n)}}
+
+/* ---------- Panier ---------- */
+function compute(){
+  const m=byId();const lines=[];let total=0,quote=false;
+  Object.entries(cart).forEach(([id,n])=>{const it=m[id];lines.push([n+" × "+it.name,eur(it.price*n)]);total+=it.price*n});
+  const s=SVC.find(x=>x.id===svc)||SVC[1];
+  if(s.delivery){const d=DIST[dist];if(d[1]===null){lines.push(["Déplacement (au-delà de 80 km)","sur devis"]);quote=true}else{lines.push(["Déplacement ("+d[0].toLowerCase()+")",d[1]?eur(d[1]):"offert"]);total+=d[1]}}
+  else lines.push(["Retrait au point de RDV","gratuit"]);
+  if(s.price){lines.push([s.id==="mont"?"Montage (à partir de)":"Montage + démontage (à partir de)",eur(s.price)]);total+=s.price;
+    if(Object.values(cart).reduce((a,b)=>a+b,0)>3)quote=true}
+  return {lines,total,quote,s}}
+function renderCart(){
+  const m=byId();const count=Object.values(cart).reduce((a,b)=>a+b,0);
+  const L=$("lines");L.textContent="";
+  if(!count)L.appendChild(el("p","empty","Votre panier est vide. Ajoutez un pack ou du matériel depuis la boutique."));
+  Object.keys(cart).forEach(id=>{const it=m[id];const r=el("div","line");r.appendChild(photo(it));
+    const n=el("div","n",it.name);n.appendChild(el("small",null,eur(it.price)+(it.unit?" l'unité":"")));r.append(n,qtyCtl(it));L.appendChild(r)});
+  const S=$("svc");S.textContent="";SVC.forEach(o=>{const b=el("button",null,o.name);b.type="button";b.setAttribute("aria-pressed",String(svc===o.id));
+    b.appendChild(el("small",null,o.note));b.onclick=()=>{svc=o.id;save();renderCart()};S.appendChild(b)});
+  const {lines,total,quote,s}=compute();
+  renderSugg();
+  $("dist-g").hidden=!s.delivery;
+  const R=$("recap");R.textContent="";
+  if(count){lines.forEach(([a,b])=>{const tr=el("tr");tr.append(el("td",null,a),el("td",null,b));R.appendChild(tr)});
+    const tr=el("tr","sum");tr.append(el("td",null,"Total estimé"),el("td",null,eur(total)+(quote?" +":"")));R.appendChild(tr)}
+  $("note").textContent=quote?"Pour un montage de plusieurs éléments ou un long trajet, le prix peut être ajusté : je vous confirme le montant exact.":"Prix indicatif, confirmé avec la disponibilité.";
+  $("note").hidden=!count;
+  $("bar-count").textContent=count?count+" article"+(count>1?"s":"")+" · total estimé":"Panier vide";
+  $("bar-total").textContent=count?eur(total)+(quote?"+":""):"0 €";
+  $("bar").hidden=admin||!(count||view==="shop");
+  const items=Object.entries(cart).map(([id,n])=>n+" x "+m[id].name).join(", ");
+  const summary=["Panier : "+(items||"vide"),"Service : "+s.name,s.delivery?"Distance : "+DIST[dist][0]:"","Date : "+(date?new Date(date+"T12:00").toLocaleDateString("fr-FR"):"non précisée"),"Total estimé : "+(count?eur(total)+(quote?" (à confirmer par devis)":""):"—")].filter(Boolean).join(" | ");
+  const url=t=>FORM+"?"+new URLSearchParams({typeDe:t,recapitulatifDe:summary}).toString();
+  $("book").href=url("Réservation");$("ask-quote").href=url("Demande de devis");
+  $("book").setAttribute("aria-disabled",String(!count));$("ask-quote").setAttribute("aria-disabled",String(!count));
+  $("depo").hidden=!count}
+
+/* ---------- Suggestions (montée en gamme / alternatives moins chères) ---------- */
+const RECIPES={"p-cocktail":{"mange-debout":4,"glacons":1},"p-lumiere":{"laser":1,"multicolore":1,"fumee":1}};
+const CROSS=[
+  {need:it=>it.cat==="arches"||it.id==="p-arche",unless:["p-lumiere","laser","multicolore","fumee"],add:"p-lumiere",text:"Laser, lumières et fumée pour faire briller l'arche le soir."},
+  {need:it=>it.cat==="arches"||it.id==="p-arche",unless:["chevalet"],add:"chevalet",text:"Pour un panneau de bienvenue à côté de l'arche."},
+  {need:it=>it.id==="mange-debout",unless:["housse-blanc","housse-beige","housse-marron"],add:"housse-blanc",text:"Habillez vos mange-debout pour un rendu plus chic."},
+  {need:it=>it.id==="p-cocktail"||it.id==="glacons",unless:["distrib","p-elegance"],add:"distrib",text:"Boissons fraîches en libre-service pour vos invités."},
+  {need:it=>it.cat==="lumieres"||it.id==="p-lumiere",unless:["p-arche","arche-3x3","arches-dorees","arche-hexa"],add:"p-arche",text:"Le coin photo que tous vos invités vont adorer."}
+];
+function suggestions(){
+  const m=byId(),ok=id=>m[id]&&!m[id].hidden,has=id=>(cart[id]||0)>0,out=[];
+  const count=Object.values(cart).reduce((a,b)=>a+b,0);if(!count)return out;
+  Object.entries(RECIPES).forEach(([pk,rec])=>{if(!ok(pk)||!Object.keys(rec).every(k=>m[k]&&(cart[k]||0)>=rec[k]))return;
+    const sum=Object.entries(rec).reduce((a,[k,n])=>a+m[k].price*n,0),save=sum-m[pk].price;
+    if(save>0)out.push({cls:"save",title:"Économisez "+eur(save)+" avec le "+m[pk].name,text:"Vous avez déjà tout ce qu'il contient : le pack revient moins cher.",label:"Passer au pack",go:()=>{Object.entries(rec).forEach(([k,n])=>{cart[k]-=n;if(cart[k]<=0)delete cart[k]});cart[pk]=1}})});
+  if(has("p-cocktail")&&ok("p-elegance")&&!has("p-elegance")){const d=m["p-elegance"].price-m["p-cocktail"].price;
+    out.push({title:"Passez au "+m["p-elegance"].name+" pour +"+eur(d),text:"Housses assorties et 2 distributeurs à boisson 8 L en plus.",label:"Je passe à l'Élégance",go:()=>{delete cart["p-cocktail"];cart["p-elegance"]=1}})}
+  const inCart=Object.keys(cart).map(id=>m[id]).filter(Boolean),seen={};
+  CROSS.forEach(c=>{if(seen[c.add]||!ok(c.add)||has(c.add)||c.unless.some(has)||!inCart.some(c.need))return;seen[c.add]=1;const it=m[c.add];
+    out.push({title:"Ajoutez : "+it.name+" ("+eur(it.price)+(it.unit?" l'unité":"")+")",text:c.text,label:"Ajouter",go:()=>{cart[c.add]=1}})});
+  const items=Object.entries(cart).reduce((a,[id,n])=>a+(m[id]?m[id].price*n:0),0);
+  if(svc==="full")out.push({cls:"save",title:"Démontez vous-même et économisez",text:"Livraison + montage seulement : à partir de 30 € au lieu de 80 €.",label:"Choisir",go:()=>{svc="mont"}});
+  else if((svc==="liv"||svc==="mont")&&dist>=3&&DIST[dist][1]!==null)out.push({cls:"save",title:"Économisez "+eur(DIST[dist][1])+" de déplacement",text:"Récupérez le matériel gratuitement au point de rendez-vous.",label:"Je récupère",go:()=>{svc="rdv"}});
+  if(items>=110&&items<=150)out.push({title:"Plus que "+eur(151-items)+" pour gagner 1 Glow Point",text:"Les prestations de plus de 150 € rapportent un point fidélité en plus.",label:"Compléter",go:()=>{$("scrim").hidden=true;location.hash="boutique";shopTab="materiel";renderShop()}});
+  return out.slice(0,3)}
+function renderSugg(){const box=$("sugg");box.textContent="";const list=suggestions();box.hidden=!list.length;if(!list.length)return;
+  box.appendChild(el("span","lbl","Pour aller plus loin"));
+  list.forEach(s=>{const r=el("div","sg"+(s.cls?" "+s.cls:""));const t=el("div");t.append(el("b",null,s.title),el("span",null,s.text));
+    const b=el("button","add",s.label);b.type="button";b.onclick=()=>{s.go();save();render();toast("Panier mis à jour")};r.append(t,b);box.appendChild(r)})}
+
+/* ---------- FAQ ---------- */
+let fqEditing=null;
+function renderFaq(){const L=$("faq-list");L.textContent="";
+  DATA.faq.filter(f=>admin||!f.hidden).forEach(f=>{const d=el("details",f.hidden?"off":"");const s=el("summary",null,(f.hidden?"(Masquée) ":"")+f.q);d.append(s,el("p","ans",f.a));
+    if(admin){const r=el("div","edit-row");const b=el("button","btn gold small","Modifier");b.type="button";b.onclick=()=>openFq(f);r.appendChild(b);d.appendChild(r)}
+    L.appendChild(d)});
+  if(admin){const n=el("button","new-card","+ Ajouter une question");n.type="button";n.style.minHeight="70px";n.onclick=()=>openFq(null);L.appendChild(n)}
+  if(!L.children.length)L.appendChild(el("p","empty","Les questions fréquentes arrivent bientôt."))}
+function openFq(f){fqEditing=f;$("fq-h").textContent=f?"Modifier la question":"Nouvelle question";
+  $("fq-q").value=f?.q||"";$("fq-a").value=f?.a||"";$("fq-hidden").checked=!!f?.hidden;
+  $("fq-del").hidden=!f;$("fq-confirm").hidden=true;$("fq-err").hidden=true;$("fq-scrim").hidden=false;setTimeout(()=>$("fq-q").focus(),60)}
+function closeFq(){if(busy)return;$("fq-scrim").hidden=true;fqEditing=null}
+$("fq-close").onclick=closeFq;
+$("fq-scrim").addEventListener("click",e=>{if(e.target===$("fq-scrim"))closeFq()});
+$("fq").onsubmit=async e=>{e.preventDefault();if(busy)return;
+  const q=$("fq-q").value.trim(),a=$("fq-a").value.trim();
+  if(!q){err("fq-err","Écrivez la question.");$("fq-q").focus();return}
+  if(!a){err("fq-err","Écrivez la réponse.");$("fq-a").focus();return}
+  const data=JSON.parse(JSON.stringify(DATA));data.faq=data.faq||[];
+  const f={id:fqEditing?.id,q,a,hidden:$("fq-hidden").checked||undefined};
+  if(!f.id){let base="f-"+slug(q),k=base,i=2;while(data.faq.some(x=>x.id===k))k=base+"-"+i++;f.id=k}
+  Object.keys(f).forEach(k=>f[k]===undefined&&delete f[k]);
+  const idx=data.faq.findIndex(x=>x.id===f.id);if(idx>=0)data.faq[idx]=f;else data.faq.push(f);
+  await publish(data,fqEditing?"Question modifiée":"Question ajoutée","fq-err",$("fq-save"))};
+$("fq-del").onclick=()=>{$("fq-confirm").hidden=false};
+$("fq-del-no").onclick=()=>{$("fq-confirm").hidden=true};
+$("fq-del-yes").onclick=async()=>{if(!fqEditing||busy)return;
+  const data=JSON.parse(JSON.stringify(DATA));data.faq=(data.faq||[]).filter(x=>x.id!==fqEditing.id);
+  await publish(data,"Question supprimée","fq-err",$("fq-save"))};
+
+/* ---------- Message ---------- */
+function renderMsg(){const S=$("msg-type");S.textContent="";
+  MSG.forEach(([v,l])=>{const b=el("button",null,l);b.type="button";b.setAttribute("aria-pressed",String(msgType===v));b.onclick=()=>{msgType=v;renderMsg()};S.appendChild(b)});
+  const t=$("msg-text").value.trim(),d=$("msg-date").value;
+  const rec=["Demande : "+(MSG.find(m=>m[0]===msgType)||MSG[0])[1],"Date : "+(d?new Date(d+"T12:00").toLocaleDateString("fr-FR"):"non précisée"),"Message : "+(t||"—")].join(" | ");
+  $("msg-send").href=FORM+"?"+new URLSearchParams({typeDe:"Demande de devis",recapitulatifDe:rec}).toString()}
+
+/* ---------- Carte cadeau ---------- */
+const GIFT_AMTS=[30,50,70,100],GIFT_OCC=["Noël","Saint-Valentin","Fête des grands-mères","Fête des mères","Fête des pères","Anniversaire","Mariage","Naissance / baby shower","Juste pour faire plaisir"];
+let giftAmt=50,giftOther=false,giftDest="me";
+const GIFT_DEST=[["me","À moi","je la transmets moi-même"],["direct","À la personne","directement par e-mail"]];
+const okMail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+function giftValue(){if(!giftOther)return giftAmt;const v=Math.round(parseFloat(String($("gc-other").value).replace(",",".")));return v>=20?v:0}
+function renderGift(){const A=$("gc-amts");A.textContent="";
+  GIFT_AMTS.forEach(v=>{const b=el("button",null,eur(v));b.type="button";b.setAttribute("aria-pressed",String(!giftOther&&giftAmt===v));b.onclick=()=>{giftOther=false;giftAmt=v;$("gc-err").hidden=true;renderGift()};A.appendChild(b)});
+  const o=el("button",null,"Autre");o.type="button";o.setAttribute("aria-pressed",String(giftOther));o.onclick=()=>{giftOther=true;renderGift();setTimeout(()=>$("gc-other").focus(),30)};A.appendChild(o);
+  $("gc-other-g").hidden=!giftOther;
+  const D=$("gc-dest");D.textContent="";GIFT_DEST.forEach(([v,l,s])=>{const b=el("button",null,l);b.type="button";b.appendChild(el("small",null,s));b.setAttribute("aria-pressed",String(giftDest===v));b.onclick=()=>{giftDest=v;renderGift();if(v==="direct")setTimeout(()=>$("gc-tomail").focus(),30)};D.appendChild(b)});
+  $("gc-tomail-g").hidden=giftDest!=="direct";
+  const amt=giftValue();$("gc-amt").textContent=amt?eur(amt):"… €";
+  const from=$("gc-from").value.trim(),to=$("gc-to").value.trim(),m=$("gc-msg").value.trim();
+  const rec=["CARTE CADEAU","Montant : "+(amt?eur(amt):"à préciser"),"Occasion : "+$("gc-occ").value,"De la part de : "+(from||"—"),"Pour : "+(to||"—"),"Petit mot : "+(m||"—"),"E-mail de l'acheteur : "+($("gc-mail").value.trim()||"—"),"Envoyer la carte à : "+(giftDest==="direct"?"la personne ("+($("gc-tomail").value.trim()||"—")+")":"l'acheteur"),"Valable 1 an à partir de l'achat"].join(" | ");
+  $("gc-send").href="/carte-cadeau/?"+new URLSearchParams({amount:String(amt||""),occ:$("gc-occ").value,from,to,msg:m,email:$("gc-mail").value.trim(),dest:giftDest,tomail:$("gc-tomail").value.trim()}).toString()}
+function initGift(){const s=$("gc-occ");GIFT_OCC.forEach(t=>{const op=el("option",null,t);op.value=t;s.appendChild(op)});
+  (["gc-other","gc-from","gc-to","gc-msg","gc-mail","gc-tomail"]).forEach(id=>$(id).addEventListener("input",renderGift));s.onchange=renderGift;
+  $("gc-send").onclick=e=>{
+    const stop=(t,id)=>{e.preventDefault();err("gc-err",t);$(id).focus()};
+    if(!giftValue())return stop("Indiquez un montant à partir de 20 €.","gc-other");
+    if(!okMail($("gc-mail").value.trim()))return stop("Indiquez votre e-mail, pour recevoir la carte ou le lien de paiement.","gc-mail");
+    if(giftDest==="direct"&&!okMail($("gc-tomail").value.trim()))return stop("Indiquez l'e-mail de la personne qui reçoit la carte.","gc-tomail");
+    $("gc-err").hidden=true};
+  $("gv-form").onsubmit=e=>{e.preventDefault();const c=$("gv-code").value.trim();if(!c){err("gv-err","Entrez le code reçu par e-mail.");$("gv-code").focus();return}location.href="/carte-cadeau/voir/?code="+encodeURIComponent(c)};
+  initGiftAdmin();
+  renderGift()}
+
+/* Carte cadeau : code chiffré sur la page publique, liste complète dans la base « giftcards » (propriétaire seule) */
+const giftFmt=c=>c&&c.startsWith("CADEAU")?"CADEAU-"+c.slice(6):(c||"");
+const longDay=s=>new Date(s+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+function giftState(g){if(g.u)return {ok:false,t:"Utilisée le "+longDay(g.u)};if(g.e<today)return {ok:false,t:"Expirée depuis le "+longDay(g.e)};return {ok:true,t:"Valable jusqu'au "+longDay(g.e)}}
+async function openGift(code){const {id,key}=await codeKeys("GIFT:"+code);const c=(DATA.gifts||{})[id];if(!c)return null;
+  const all=unb64(c);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:all.slice(0,12)},key,all.slice(12));return JSON.parse(new TextDecoder().decode(pt))}
+function renderGv(c){const R=$("gv-res");R.textContent="";const st=giftState(c);
+  const z=el("div","gcard-zone");z.style.padding="60px 14px 36px";const k=el("div","gcard");
+  k.append(el("span","rib"),el("span","gc-brand","GLOW BY ANITA"));const t=el("span","gc-t","Carte");t.appendChild(el("i",null,"cadeau"));k.appendChild(t);
+  k.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 100 52" aria-hidden="true"><g fill="none" stroke-width="3"><path d="M4 50 A46 46 0 0 1 96 50" stroke="#fbf3ed"/><path d="M18 50 A32 32 0 0 1 82 50" stroke="#b88a4e"/><path d="M32 50 A18 18 0 0 1 68 50" stroke="#fbf3ed"/></g></svg>');
+  k.append(el("span","gc-valid",c.t?"Pour "+c.t:"Valable 1 an"),el("span","gc-amt",eur(c.a)));z.appendChild(k);R.appendChild(z);
+  if(c.f)R.appendChild(el("p","rw-hi","Offerte par "+c.f+(c.o?" · "+c.o:"")));
+  if(c.m){const q=el("p","lead","« "+c.m+" »");q.style.cssText="font-family:var(--display);font-style:italic;text-align:center;margin:0 auto";R.appendChild(q)}
+  const s=el("p","pend",st.t);s.style.textAlign="center";R.appendChild(s);
+  if(st.ok){R.appendChild(el("p","hint","Pour l'utiliser : réservez votre prestation (packs, location, déco) et donnez ce code à Anita. Le montant est déduit de votre total, en une fois."));
+    const a=el("a","btn small","Réserver ma prestation");a.href="#boutique";a.style.alignSelf="center";R.appendChild(a)}
+  R.hidden=false}
+let gifts=[],gfUnsub=null,gfCur=null;
+function genGiftCode(){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let c;do{const r=crypto.getRandomValues(new Uint8Array(6));c="CADEAU"+[...r].map(x=>A[x%A.length]).join("")}while(gifts.some(g=>g.code===c));return c}
+function gfMail(g){const L=["Bonjour"+(g.to?" "+g.to:"")+" 🎁","",(g.from?g.from+" vous offre":"Vous avez reçu")+" une carte cadeau Glow by Anita de "+eur(g.amt)+" !"];
+  if(g.msg)L.push("","Son petit mot : « "+g.msg+" »");
+  L.push("","Votre code : "+giftFmt(g.code),"Valable jusqu'au "+longDay(g.exp)+".","","Pour voir votre carte : glowbyanita.netlify.app, onglet « Carte cadeau », puis entrez votre code.","","Pour l'utiliser, réservez votre prestation (packs, location de matériel, décoration) et donnez-moi ce code : le montant est déduit de votre total, en une seule fois.","","À très vite,","Anita — Glow by Anita","glowbyanita9@gmail.com · 06 38 85 89 86");return L.join("\n")}
+function gfView(v){$("gf-home").hidden=v!=="home";$("gf-form").hidden=v!=="form";$("gf-done").hidden=v!=="done"}
+function gfStatusOf(g){return giftState({u:g.used,e:g.exp}).t}
+function renderGfList(){const L=$("gf-list");if(!L)return;L.textContent="";
+  [...gifts].sort((a,b)=>(b.created||"").localeCompare(a.created||"")).forEach(g=>{const b=el("button");b.type="button";
+    b.append(el("b",null,(g.to||"Carte cadeau")+(g.from?" · de "+g.from:"")),el("small",null,giftFmt(g.code)+" · "+gfStatusOf(g)),el("strong",null,eur(g.amt)));
+    if(g.used||g.exp<today)b.style.opacity=".55";b.onclick=()=>showGift(g);L.appendChild(b)});
+  $("gf-info").textContent=gifts.length?"":"Aucune carte pour l'instant."}
+function showGift(g){gfCur=g;$("gf-code").textContent=giftFmt(g.code);$("gf-status").textContent=gfStatusOf(g);
+  const m=gfMail(g);$("gf-out").value=m;
+  $("gf-send").href="mailto:"+encodeURIComponent(g.mail||"")+"?subject="+encodeURIComponent("Votre carte cadeau Glow by Anita 🎁")+"&body="+encodeURIComponent(m);
+  $("gf-used").textContent=g.used?"Annuler « utilisée »":"Marquer comme utilisée";$("gf-err2").hidden=true;gfView("done")}
+function startGifts(){if(!dbNs||gfUnsub)return;
+  try{gfUnsub=dbNs.collection("giftcards").onSnapshot(s=>{gifts=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderGfList();
+      let p=null;try{p=sessionStorage.getItem("glow-gift")}catch(e){}
+      if(p){const g=gifts.find(x=>x.code===p);if(g){try{sessionStorage.removeItem("glow-gift")}catch(e){}$("gf-scrim").hidden=false;showGift(g)}}
+      else if(gfCur){const g=gifts.find(x=>x.id===gfCur.id);if(g&&!$("gf-done").hidden)showGift(g)}},
+    ()=>{$("gf-info").textContent="La liste n'a pas pu se charger. Rechargez la page."})}catch(e){}}
+async function publishGifts(all,msg,btn,code){btn.disabled=true;btn.textContent="Mise à jour…";const gs={};
+  for(const g of all){const [id,v]=await sealCard("GIFT:"+g.code,{a:g.amt,f:g.from||"",t:g.to||"",m:g.msg||"",o:g.occ||"",e:g.exp,u:g.used||null});gs[id]=v}
+  const data=JSON.parse(JSON.stringify(DATA));data.gifts=gs;
+  try{sessionStorage.setItem("glow-hash","cadeau");if(code)sessionStorage.setItem("glow-gift",code)}catch(e){}
+  return publish(data,msg,btn.id==="gf-save"?"gf-err":"gf-err2",btn)}
+function initGiftAdmin(){
+  const s=$("gf-occ");GIFT_OCC.forEach(t=>{const o=el("option",null,t);o.value=t;s.appendChild(o)});
+  $("gf-open").onclick=()=>{if(!dbNs){toast("Ouvrez le site depuis votre compte Claude pour gérer les cartes.");return}startGifts();renderGfList();gfView("home");$("gf-scrim").hidden=false};
+  $("gf-close").onclick=()=>{if(!busy)$("gf-scrim").hidden=true};
+  $("gf-scrim").addEventListener("click",e=>{if(e.target===$("gf-scrim")&&!busy)$("gf-scrim").hidden=true});
+  $("gf-new").onclick=()=>{["gf-amt","gf-from","gf-to","gf-msg","gf-mail"].forEach(id=>$(id).value="");$("gf-err").hidden=true;gfView("form");setTimeout(()=>$("gf-amt").focus(),60)};
+  $("gf-cancel").onclick=()=>gfView("home");$("gf-back").onclick=()=>{gfCur=null;gfView("home")};
+  $("gf-form").onsubmit=async e=>{e.preventDefault();if(busy)return;
+    const amt=Math.round(parseFloat(String($("gf-amt").value).replace(",",".")));if(!(amt>0)){err("gf-err","Indiquez le montant payé.");$("gf-amt").focus();return}
+    const mail=$("gf-mail").value.trim();if(!okMail(mail)){err("gf-err","Indiquez l'e-mail où envoyer la carte.");$("gf-mail").focus();return}
+    const d=new Date();d.setFullYear(d.getFullYear()+1);
+    const rec={code:genGiftCode(),amt,occ:$("gf-occ").value,from:$("gf-from").value.trim(),to:$("gf-to").value.trim(),msg:$("gf-msg").value.trim(),mail,created:today,exp:d.toLocaleDateString("sv-SE"),used:null};
+    const btn=$("gf-save");busy=true;btn.disabled=true;btn.textContent="Enregistrement…";
+    try{const ref=dbNs.collection("giftcards").doc();await ref.set(rec);busy=false;
+      await publishGifts(gifts.filter(x=>x.id!==ref.id).concat([Object.assign({id:ref.id},rec)]),"Carte cadeau créée",btn,rec.code)}
+    catch(x){busy=false;btn.disabled=false;btn.textContent="Créer la carte";err("gf-err","L'enregistrement n'a pas marché. Vérifiez votre connexion et réessayez.")}};
+  $("gf-used").onclick=async()=>{if(!gfCur||busy)return;const g=gfCur,btn=$("gf-used");const rec=Object.assign({},g,{used:g.used?null:today});delete rec.id;
+    busy=true;btn.disabled=true;try{await dbNs.collection("giftcards").doc(g.id).set(rec);busy=false;
+      await publishGifts(gifts.map(x=>x.id===g.id?Object.assign({id:g.id},rec):x),rec.used?"Carte marquée comme utilisée":"Carte de nouveau valable",btn,g.code)}
+    catch(x){busy=false;btn.disabled=false;err("gf-err2","La mise à jour n'a pas marché. Réessayez.")}};
+  $("gf-del").onclick=async()=>{if(!gfCur||busy)return;if(!confirm("Supprimer définitivement cette carte cadeau ? Son code ne marchera plus."))return;const g=gfCur,btn=$("gf-del");
+    busy=true;btn.disabled=true;try{await dbNs.collection("giftcards").doc(g.id).delete();busy=false;gfCur=null;
+      await publishGifts(gifts.filter(x=>x.id!==g.id),"Carte supprimée",btn)}
+    catch(x){busy=false;btn.disabled=false;err("gf-err2","La suppression n'a pas marché. Réessayez.")}};
+  $("gf-copy").onclick=async()=>{try{await navigator.clipboard.writeText($("gf-out").value);toast("Texte copié ✓")}catch(e){const o=$("gf-out");o.focus();o.select();toast("Sélectionnez le texte pour le copier")}};
+  $("gf-copycode").onclick=async()=>{try{await navigator.clipboard.writeText($("gf-code").textContent);toast("Code copié ✓")}catch(e){toast("Sélectionnez le code")}}}
+
+/* ---------- Vues ---------- */
+/* onglet -> vue ; les anciennes ancres (univers, zone…) restent valables */
+const VIEWS={accueil:"home",univers:"home",apercu:"home",realisations:"real",boutique:"shop",tarifs:"tarifs",zone:"tarifs",fidelite:"fid",cadeau:"cadeau","carte-cadeau":"cadeau",faq:"faq",contact:"contact"};
+const TAB_OF={home:"accueil",real:"realisations",shop:"boutique",tarifs:"tarifs",fid:"fidelite",cadeau:"cadeau",faq:"faq",contact:"contact"};
+const SUB={univers:1,apercu:1,zone:1};
+function route(scroll){
+  const h=decodeURIComponent(location.hash.slice(1))||"accueil";
+  view=VIEWS[h]||"home";
+  Object.keys(TAB_OF).forEach(v=>{$("v-"+v).hidden=view!==v});
+  document.querySelectorAll("#nav a").forEach(a=>{const on=a.getAttribute("href")==="#"+TAB_OF[view];on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
+    if(on&&a.scrollIntoView)a.scrollIntoView({block:"nearest",inline:"center"})});
+  renderCart();
+  if(scroll===false)return;
+  if(SUB[h]){const t=$(h);if(t)requestAnimationFrame(()=>t.scrollIntoView({block:"start"}))}else window.scrollTo(0,0)}
+function closeNav(){}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const h=a.getAttribute("href");if(h.length>1&&h===location.hash){e.preventDefault();route()}}));
+window.addEventListener("hashchange",()=>route());
+
+function render(){
+  $("manage").hidden=!canEdit||admin;$("admin-bar").hidden=!admin;
+  renderPacks();renderApercu();renderReal();renderShop();renderFaq();renderRwAdmin();renderCart();
+  if(canEdit&&dbNs&&admin)startGifts()}
+
+/* ---------- Mode gestion ---------- */
+function setAdmin(v){admin=v;try{v?sessionStorage.setItem("glow-admin","1"):sessionStorage.removeItem("glow-admin")}catch(e){}render()}
+$("manage").onclick=()=>setAdmin(true);
+$("admin-exit").onclick=()=>setAdmin(false);
+/* Outil : message de confirmation de commande (mode gestion) */
+const DEPO_LINK="https://buy.stripe.com/8x28wIehTgLcdPDa5vawo00";
+function confMsg(){
+  const n=$("cf-name").value.trim(),d=$("cf-date").value,det=$("cf-detail").value.trim(),link=$("cf-link").value.trim();
+  const t=parseFloat(String($("cf-total").value).replace(",","."));
+  const L=["Bonjour"+(n?" "+n:"")+" 😊","","Bonne nouvelle : tout est disponible"+(d?" pour le "+new Date(d+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"")+" ✨"];
+  if(det)L.push("","Votre réservation : "+det);
+  if(t>0){
+    L.push("","Total : "+eur(t)+" (déplacement compris)");
+    const opts=[];
+    if(link)opts.push(["tout régler maintenant en ligne ("+eur(t)+")",link]);
+    if(t>=50)opts.push(["verser un acompte de 30 € pour bloquer la date, puis régler le solde de "+eur(t-30)+" le jour J (carte ou espèces)",DEPO_LINK]);
+    else opts.push(["tout régler le jour J, par carte ou en espèces",""]);
+    if(opts.length>1){L.push("","Pour valider votre réservation, vous avez le choix :");opts.forEach((o,i)=>{L.push("","👉 Option "+(i+1)+" : "+o[0]);if(o[1])L.push(o[1])})}
+    else{const o=opts[0];L.push("","Pour valider votre réservation, il vous suffit de "+o[0]+(o[1]?" :":"."));if(o[1])L.push(o[1])}
+    if(link||t>=50)L.push("","Paiement sécurisé par Stripe (carte, Apple Pay, Google Pay). Votre date est bloquée dès réception du paiement.");
+  }
+  L.push("","Merci pour votre confiance, j'ai hâte de décorer votre événement !","Anita — Glow by Anita");
+  return L.join("\n")}
+function renderConf(){const m=confMsg();$("cf-out").value=m;$("cf-wa").href="https://wa.me/?text="+encodeURIComponent(m)}
+["cf-name","cf-date","cf-detail","cf-total","cf-link"].forEach(id=>{$(id).addEventListener("input",renderConf);$(id).addEventListener("change",renderConf)});
+$("conf-open").onclick=()=>{renderConf();$("cf-scrim").hidden=false;setTimeout(()=>$("cf-name").focus(),60)};
+$("cf-close").onclick=()=>{$("cf-scrim").hidden=true};
+$("cf-scrim").addEventListener("click",e=>{if(e.target===$("cf-scrim"))$("cf-scrim").hidden=true});
+$("cf-copy").onclick=async()=>{const m=$("cf-out").value;try{await navigator.clipboard.writeText(m);toast("Message copié ✓")}catch(e){const o=$("cf-out");o.focus();o.select();try{document.execCommand("copy");toast("Message copié ✓")}catch(x){toast("Sélectionnez le texte pour le copier")}}};
+function fillCats(sel){const s=$("ed-cat");s.textContent="";
+  DATA.cats.forEach(c=>{const o=el("option",null,c.name);o.value=c.id;s.appendChild(o)});
+  const o=el("option",null,"+ Nouvelle catégorie…");o.value="__new";s.appendChild(o);
+  s.value=sel==="__new"?"__new":sel&&DATA.cats.some(c=>c.id===sel)?sel:(DATA.cats[1]?.id||DATA.cats[0].id);$("ed-newcat-g").hidden=s.value!=="__new"}
+$("ed-cat").onchange=()=>{$("ed-newcat-g").hidden=$("ed-cat").value!=="__new"};
+function setPrev(node){node.id="ed-prev";$("ed-prev").replaceWith(node)}
+function openEditor(it,cat){
+  editing=it;pendingPhoto=null;
+  $("ed-h").textContent=it?"Modifier l'article":"Nouvel article";
+  fillCats(it?.cat||cat);
+  $("ed-name").value=it?.name||"";$("ed-price").value=it?.price??"";$("ed-max").value=it?.max??1;
+  $("ed-unit").checked=!!it?.unit;$("ed-desc").value=it?.desc||"";$("ed-hidden").checked=!!it?.hidden;$("ed-badge").value=it?.badge||"";
+  $("ed-photo").value="";setPrev(photo(it||{name:"+"}));
+  $("ed-photo").disabled=!assetsNs;$("ed-photo-h").textContent=assetsNs?"Prenez ou choisissez une photo.":"L'ajout de photo n'est pas disponible ici.";
+  $("ed-del").hidden=!it;$("ed-confirm").hidden=true;$("ed-err").hidden=true;
+  $("ed-scrim").hidden=false;setTimeout(()=>$("ed-name").focus(),60)}
+function closeEditor(){if(busy)return;$("ed-scrim").hidden=true;editing=null}
+$("ed-close").onclick=closeEditor;
+$("ed-scrim").addEventListener("click",e=>{if(e.target===$("ed-scrim"))closeEditor()});
+$("ed-photo").onchange=()=>{const f=$("ed-photo").files[0];if(!f)return;pendingPhoto=f;const p=el("div","ph");const i=el("img");i.alt="";i.src=URL.createObjectURL(f);p.appendChild(i);setPrev(p)};
+function err(id,t){$(id).textContent=t;$(id).hidden=false}
+function slug(s){return (s||"article").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)||"article"}
+function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  c.toBlob(b=>res(b||file),"image/jpeg",.85)};img.onerror=()=>res(file);img.src=URL.createObjectURL(file)})}
+function buildDoc(data){
+  const json=JSON.stringify(data).replace(/</g,"\\u003c");
+  const app=document.getElementById("app").textContent;
+  const css=document.getElementById("css").textContent;
+  const head=document.querySelector('link[rel="stylesheet"]').getAttribute("href");
+  const S="scr"+"ipt";
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+RESET+'</style></head><body>'
+    +'<title>Glow by Anita</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="'+head.replace(/&/g,"&amp;")+'">\n'
+    +'<style id="css">'+css+'</style>\n<'+S+' type="application/json" id="data">'+json+'</'+S+'>\n<'+S+' id="app">'+app+'</'+S+'>\n</body></html>'}
+async function publish(data,msg,errId,btn){
+  if(!artifactNs){err(errId,"L'enregistrement n'est pas disponible ici. Ouvrez le site depuis votre compte Claude.");return false}
+  busy=true;btn.disabled=true;btn.textContent="Enregistrement…";
+  try{try{sessionStorage.setItem("glow-admin","1");sessionStorage.setItem("glow-toast",msg)}catch(e){}
+    await artifactNs.publish(buildDoc(data));return true}
+  catch(e){
+    if(e?.code==="conflict"){toast("Le site a été modifié ailleurs : il se recharge.");return true}
+    if(e?.code==="not_writer"||e?.code==="not_granted"){canEdit=false;setAdmin(false);err(errId,"Seule la propriétaire du site peut le modifier.")}
+    else err(errId,"L'enregistrement n'a pas marché. Vérifiez votre connexion et réessayez.");
+    return false}
+  finally{busy=false;btn.disabled=false;btn.textContent="Enregistrer"}}
+$("ed").onsubmit=async e=>{
+  e.preventDefault();if(busy)return;
+  const name=$("ed-name").value.trim();if(!name){err("ed-err","Donnez un nom à l'article.");$("ed-name").focus();return}
+  const price=parseFloat(String($("ed-price").value).replace(",","."));if(!(price>=0)){err("ed-err","Indiquez un prix (0 si sur devis).");$("ed-price").focus();return}
+  const max=Math.max(1,parseInt($("ed-max").value,10)||1);
+  const data=JSON.parse(JSON.stringify(DATA));
+  let cat=$("ed-cat").value;
+  if(cat==="__new"){const cn=$("ed-newcat").value.trim();if(!cn){err("ed-err","Donnez un nom à la nouvelle catégorie.");$("ed-newcat").focus();return}
+    cat=slug(cn);let k=cat,i=2;while(data.cats.some(c=>c.id===k))k=cat+"-"+i++;cat=k;data.cats.push({id:cat,name:cn})}
+  const it={id:editing?.id,cat,name,price,max,unit:$("ed-unit").checked||undefined,desc:$("ed-desc").value.trim(),photo:editing?.photo,badge:$("ed-badge").value.trim()||undefined,hidden:$("ed-hidden").checked||undefined};
+  if(!it.id){let base=slug(name),k=base,i=2;while(data.items.some(x=>x.id===k))k=base+"-"+i++;it.id=k}
+  const btn=$("ed-save");
+  if(pendingPhoto&&assetsNs){btn.textContent="Envoi de la photo…";btn.disabled=true;
+    try{const up=await assetsNs.upload(await shrink(pendingPhoto));it.photo=up.id}
+    catch(x){btn.disabled=false;btn.textContent="Enregistrer";err("ed-err",x?.code==="quota_exceeded"?"Plus de place pour les photos : supprimez des articles ou réalisations inutiles.":"La photo n'a pas pu être envoyée. Réessayez avec une autre image.");return}}
+  Object.keys(it).forEach(k=>it[k]===undefined&&delete it[k]);
+  const idx=data.items.findIndex(x=>x.id===it.id);
+  if(idx>=0)data.items[idx]=it;else data.items.push(it);
+  await publish(data,editing?"Article modifié":"Article ajouté","ed-err",btn)};
+$("ed-del").onclick=()=>{$("ed-confirm").hidden=false};
+$("ed-del-no").onclick=()=>{$("ed-confirm").hidden=true};
+$("ed-del-yes").onclick=async()=>{if(!editing||busy)return;
+  const data=JSON.parse(JSON.stringify(DATA));data.items=data.items.filter(x=>x.id!==editing.id);
+  await publish(data,"Article supprimé","ed-err",$("ed-save"))};
+
+/* Réalisations : éditeur */
+function renderEvThumbs(){const T=$("ev-thumbs");T.textContent="";
+  evPhotos.forEach((p,k)=>{const w=el("div","t");const d=el("div","ph");const i=el("img");i.alt="";i.src=p.id?B+p.id:p.url;d.appendChild(i);w.appendChild(d);
+    if(k===0)w.appendChild(el("span","cover","Couverture"));
+    const r=el("button","rm","✕");r.type="button";r.setAttribute("aria-label","Retirer la photo "+(k+1));r.onclick=()=>{evPhotos.splice(k,1);renderEvThumbs()};w.appendChild(r);
+    if(k>0){d.style.cursor="pointer";d.title="Mettre en couverture";d.onclick=()=>{evPhotos.unshift(evPhotos.splice(k,1)[0]);renderEvThumbs()}}
+    T.appendChild(w)});
+  if(!evPhotos.length)T.appendChild(el("span","hint","Aucune photo pour l'instant."))}
+function openEvEditor(ev){
+  evEditing=ev;evPhotos=(ev?.photos||[]).map(id=>({id}));
+  $("ev-h").textContent=ev?"Modifier la réalisation":"Nouvelle réalisation";
+  const s=$("ev-type");s.textContent="";UNIV.forEach(u=>{const o=el("option",null,u[0]);o.value=u[0];s.appendChild(o)});s.value=ev?.type||UNIV[0][0];
+  $("ev-title").value=ev?.title||"";$("ev-desc").value=ev?.desc||"";$("ev-hidden").checked=!!ev?.hidden;$("ev-photo").value="";
+  $("ev-photo").disabled=!assetsNs;$("ev-photo-h").textContent=assetsNs?"Vous pouvez en choisir plusieurs d'un coup. Touchez une miniature pour la mettre en couverture.":"L'ajout de photo n'est pas disponible ici.";
+  $("ev-del").hidden=!ev;$("ev-confirm").hidden=true;$("ev-err").hidden=true;renderEvThumbs();
+  $("ev-scrim").hidden=false;setTimeout(()=>$("ev-title").focus(),60)}
+function closeEv(){if(busy)return;$("ev-scrim").hidden=true;evEditing=null}
+$("ev-close").onclick=closeEv;
+$("ev-scrim").addEventListener("click",e=>{if(e.target===$("ev-scrim"))closeEv()});
+$("ev-photo").onchange=()=>{[...$("ev-photo").files].forEach(f=>evPhotos.push({file:f,url:URL.createObjectURL(f)}));$("ev-photo").value="";renderEvThumbs()};
+$("ev").onsubmit=async e=>{
+  e.preventDefault();if(busy)return;
+  const title=$("ev-title").value.trim();if(!title){err("ev-err","Donnez un titre à la réalisation.");$("ev-title").focus();return}
+  if(!evPhotos.length){err("ev-err","Ajoutez au moins une photo.");return}
+  const btn=$("ev-save");const ids=[];
+  for(let k=0;k<evPhotos.length;k++){const p=evPhotos[k];
+    if(p.id){ids.push(p.id);continue}
+    if(!assetsNs){err("ev-err","L'ajout de photo n'est pas disponible ici.");return}
+    btn.disabled=true;btn.textContent="Envoi des photos… "+(k+1)+"/"+evPhotos.length;
+    try{const up=await assetsNs.upload(await shrink(p.file));p.id=up.id;ids.push(up.id)}
+    catch(x){btn.disabled=false;btn.textContent="Enregistrer";err("ev-err",x?.code==="quota_exceeded"?"Plus de place pour les photos : supprimez des réalisations inutiles.":"Une photo n'a pas pu être envoyée. Réessayez avec une autre image.");return}}
+  const data=JSON.parse(JSON.stringify(DATA));data.events=data.events||[];
+  const ev={id:evEditing?.id,title,type:$("ev-type").value,desc:$("ev-desc").value.trim(),photos:ids,hidden:$("ev-hidden").checked||undefined};
+  if(!ev.id){let base="e-"+slug(title),k=base,i=2;while(data.events.some(x=>x.id===k))k=base+"-"+i++;ev.id=k}
+  Object.keys(ev).forEach(k=>ev[k]===undefined&&delete ev[k]);
+  const idx=data.events.findIndex(x=>x.id===ev.id);
+  if(idx>=0)data.events[idx]=ev;else data.events.unshift(ev);
+  await publish(data,evEditing?"Réalisation modifiée":"Réalisation ajoutée","ev-err",btn)};
+$("ev-del").onclick=()=>{$("ev-confirm").hidden=false};
+$("ev-del-no").onclick=()=>{$("ev-confirm").hidden=true};
+$("ev-del-yes").onclick=async()=>{if(!evEditing||busy)return;
+  const data=JSON.parse(JSON.stringify(DATA));data.events=data.events.filter(x=>x.id!==evEditing.id);
+  await publish(data,"Réalisation supprimée","ev-err",$("ev-save"))};
+
+/* ---------- Glow Rewards ----------
+   Chaque cliente a une carte chiffrée avec son propre code (PBKDF2 + AES-GCM) : la page publique ne contient
+   que ces cartes, illisibles sans le code. La liste complète des clientes vit dans la base « rewards »,
+   accessible uniquement à la propriétaire du site. */
+DATA.cards=DATA.cards||{};
+const EARN=[["Réservation",1],["Prestation +150 €",1],["Parrainage",2],["Photo taguée",1],["Nouvelle résa < 6 mois",1]];
+const REWARDS=[[3,"−10 € sur la prochaine prestation"],[5,"−25 € sur la prochaine prestation"],[7,"Une option offerte"],[10,"−50 € sur la prochaine prestation"]];
+const SALT="glowbyanita-rewards-v1";
+let dbNs=null,clients=[],clUnsub=null,clLoaded=false,clEditing=null,clH=[],clDirty=false;
+const normCode=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+/* Clé « prénom nom » : sans accents ni majuscules, mots triés (Julie Martin = martin julie) */
+const nameKey=s=>{const w=String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z\s'-]/g," ").split(/[\s'-]+/).filter(Boolean).sort();return w.length>=2?"NOM:"+w.join(" "):""};
+const fmtCode=c=>c&&c.startsWith("GLOW")&&c.length>4?"GLOW-"+c.slice(4):(c||"");
+function genCode(){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";const r=crypto.getRandomValues(new Uint8Array(6));return "GLOW"+[...r].map(x=>A[x%A.length]).join("")}
+const keyCache={};
+async function codeKeys(code){if(keyCache[code])return keyCache[code];
+  const enc=new TextEncoder();const base=await crypto.subtle.importKey("raw",enc.encode(code),"PBKDF2",false,["deriveBits"]);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(SALT),iterations:60000,hash:"SHA-256"},base,512));
+  const id=[...bits.slice(0,16)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  const key=await crypto.subtle.importKey("raw",bits.slice(32),"AES-GCM",false,["encrypt","decrypt"]);
+  return keyCache[code]={id,key}}
+const b64=u=>{let s="";u.forEach(x=>s+=String.fromCharCode(x));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function sealCard(code,obj){const {id,key}=await codeKeys(code);const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(obj))));
+  const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);return [id,b64(all)]}
+async function openCard(code){const {id,key}=await codeKeys(code);const c=DATA.cards[id];if(!c)return null;
+  const all=unb64(c);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:all.slice(0,12)},key,all.slice(12));return JSON.parse(new TextDecoder().decode(pt))}
+/* Solde : points à vie, sans expiration. */
+function tally(h){const s=[...(h||[])].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);let bal=0;
+  s.forEach(([,,p])=>{bal=Math.max(0,bal+p)});
+  return {pts:bal,exp:null,expired:false}}
+const fdate=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+const fday=s=>new Date(s+"T12:00").toLocaleDateString("fr-FR");
+const ptsTxt=n=>(n>0?"+":"")+n+" pt"+(Math.abs(n)>1?"s":"");
+function histLi(x,onRemove){const li=el("li");const a=el("span",null,x[1]);a.appendChild(el("small",null,fday(x[0])));
+  const b=el("b",x[2]<0?"neg":"",ptsTxt(x[2]));li.append(a,b);
+  if(onRemove){const r=el("button","copy","✕");r.type="button";r.setAttribute("aria-label","Retirer cette ligne");r.onclick=onRemove;li.appendChild(r)}return li}
+
+/* Côté cliente */
+function renderRwResult(card){const R=$("rw-res");R.textContent="";const t=tally(card.h);
+  R.appendChild(el("p","rw-hi","Bonjour "+(card.n||"")+" ✨"));
+  const big=el("div","rw-big",String(t.pts));big.appendChild(el("small",null,"Glow Point"+(t.pts>1?"s":"")));R.appendChild(big);
+  const next=REWARDS.find(r=>r[0]>t.pts);
+  if(next){const p=el("div","prog");const i=el("i");i.style.width=Math.round(t.pts/next[0]*100)+"%";p.appendChild(i);R.appendChild(p);
+    const k=next[0]-t.pts;R.appendChild(el("p","hint","Plus que "+k+" point"+(k>1?"s":"")+" avant : "+next[1]+"."))}
+  else R.appendChild(el("p","hint","Vous avez débloqué la plus belle récompense : profitez-en à votre prochaine réservation !"));
+  const bx=el("div","box");const ul=el("ul","rw rw-list");
+  REWARDS.forEach(([n,l])=>{const li=el("li",t.pts>=n?"ok":"");li.append(el("span",null,l),el("b",null,n+" pts"));ul.appendChild(li)});
+  bx.append(el("span","label","Vos récompenses"),ul);R.appendChild(bx);
+  R.appendChild(el("p","hint","Vos points sont valables à vie ✨"));
+  R.appendChild(el("p","hint","Pour utiliser une récompense, dites-le simplement à Anita au moment de réserver."));
+  const ch=el("button","btn alt small","Changer de code");ch.type="button";ch.style.alignSelf="center";
+  ch.textContent="Ce n'est pas moi";ch.onclick=()=>{try{localStorage.removeItem("glow-code")}catch(e){}R.hidden=true;$("rw-form").hidden=false;$("rw-title").hidden=false;$("rw-code").value="";$("rw-code").focus()};
+  R.appendChild(ch);R.hidden=false;$("rw-form").hidden=true;$("rw-title").hidden=true}
+async function lookup(raw,quiet){const nk=nameKey(raw),code=normCode(raw);
+  if(!nk&&code.length<3){if(!quiet){err("rw-err","Entrez votre prénom et votre nom.");$("rw-code").focus()}return}
+  $("rw-err").hidden=true;const b=$("rw-go");b.disabled=true;b.textContent="Recherche…";
+  try{let key=nk,card=nk?await openCard(nk):null;
+    if(!card&&code.length>=3){key=code;card=await openCard(code)}
+    if(!card){if(!quiet)err("rw-err","Je ne trouve pas de carte à ce nom. Vérifiez l'orthographe (prénom et nom), ou écrivez à Anita.");return}
+    try{localStorage.setItem("glow-code",key)}catch(e){}renderRwResult(card)}
+  catch(e){if(!quiet)err("rw-err","Impossible de vérifier sur cet appareil. Réessayez.")}
+  finally{b.disabled=false;b.textContent="Voir mes points"}}
+$("rw-form").onsubmit=e=>{e.preventDefault();lookup($("rw-code").value)};
+$("rw-anita").onclick=()=>setAdmin(true);
+
+/* Espace Anita */
+function startClients(){if(!dbNs||clUnsub)return;
+  const t=setTimeout(()=>{if(!clLoaded)$("rw-adm-msg").textContent="Le chargement des clientes prend du temps… vérifiez votre connexion."},10000);
+  try{clUnsub=dbNs.collection("rewards").onSnapshot(s=>{clearTimeout(t);clLoaded=true;$("rw-adm-msg").textContent="";
+      clients=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderRwAdmin()},
+    ()=>{clearTimeout(t);$("rw-adm-msg").textContent="La liste des clientes n'a pas pu se charger. Rechargez la page."})}
+  catch(e){clearTimeout(t)}}
+function renderRwAdmin(){const on=admin&&canEdit;$("rw-admin").hidden=!on;$("rw-anita").hidden=!canEdit||admin;
+  if(!on)return;
+  if(!dbNs){$("rw-adm-msg").textContent="La gestion des points n'est pas disponible ici. Ouvrez le site depuis votre compte Claude.";$("rw-new").hidden=true;return}
+  $("rw-new").hidden=false;startClients();
+  const qn=$("rw-search").value.trim().toLowerCase(),qc=normCode(qn);
+  const L=$("rw-clients");L.textContent="";
+  const list=clients.filter(c=>!qn||(c.name||"").toLowerCase().includes(qn)||(qc&&normCode(c.code).includes(qc)))
+    .sort((a,b)=>(a.name||"").localeCompare(b.name||"","fr"));
+  list.forEach(c=>{const b=el("button");b.type="button";b.append(el("b",null,c.name||"Sans nom"),el("small",null,fmtCode(c.code)),el("strong",null,String(tally(c.h).pts)));
+    b.onclick=()=>openClient(c);L.appendChild(b)});
+  if(clLoaded&&!list.length)L.appendChild(el("p","empty",clients.length?"Aucune cliente ne correspond.":"Aucune cliente pour l'instant. Touchez « + Nouvelle cliente »."))}
+$("rw-search").oninput=()=>renderRwAdmin();
+$("rw-new").onclick=()=>openClient(null);
+function addLine(l,p){clH.push([$("cl-date").value||today,l,p]);clDirty=true;renderCl()}
+function renderCl(){const t=tally(clH);$("cl-pts").textContent=t.pts;
+  $("cl-exp").textContent="Points à vie, sans expiration.";
+  const E=$("cl-earn");E.textContent="";EARN.forEach(([l,p])=>{const b=el("button");b.type="button";b.append(l+" ",el("b",null,"+"+p));b.onclick=()=>addLine(l,p);E.appendChild(b)});
+  const S=$("cl-spend");S.textContent="";REWARDS.forEach(([n,l])=>{const b=el("button");b.type="button";b.append(l+" ",el("b",null,"−"+n));b.disabled=t.pts<n;b.onclick=()=>addLine(l,-n);S.appendChild(b)});
+  $("cl-pend").hidden=!clDirty;$("cl-pend").textContent="Modifications pas encore enregistrées : touchez « Enregistrer ».";
+  const H=$("cl-hist");H.textContent="";
+  clH.map((x,k)=>[x,k]).sort((a,b)=>a[0][0]<b[0][0]?1:-1).forEach(([x,k])=>H.appendChild(histLi(x,()=>{clH.splice(k,1);clDirty=true;renderCl()})));
+  if(!clH.length)H.appendChild(el("li","hint","Aucun mouvement pour l'instant."))}
+function openClient(c){clEditing=c;clH=(c?.h||[]).map(x=>[...x]);clDirty=false;
+  $("cl-h").textContent=c?(c.name||"Cliente"):"Nouvelle cliente";$("cl-name").value=c?.name||"";$("cl-note").value=c?.note||"";
+  $("cl-code-g").hidden=!!c;$("cl-code-box").hidden=!c;
+  if(c)$("cl-code-v").textContent=fmtCode(c.code);else $("cl-code").value=fmtCode(genCode());
+  $("cl-date").value=today;$("cl-custom").value="";$("cl-del").hidden=!c;$("cl-confirm").hidden=true;$("cl-err").hidden=true;
+  renderCl();$("cl-scrim").hidden=false;setTimeout(()=>$("cl-name").focus(),60)}
+function closeCl(){if(busy)return;$("cl-scrim").hidden=true;clEditing=null}
+$("cl-close").onclick=closeCl;
+$("cl-scrim").addEventListener("click",e=>{if(e.target===$("cl-scrim"))closeCl()});
+$("cl-custom-add").onclick=()=>{const n=parseInt($("cl-custom").value,10);if(!n){err("cl-err","Indiquez un nombre de points (ex. 3 ou -2).");return}
+  $("cl-err").hidden=true;addLine(n>0?"Points ajoutés":"Points retirés",n);$("cl-custom").value=""};
+$("cl-copy").onclick=async()=>{try{await navigator.clipboard.writeText($("cl-code-v").textContent);$("cl-copy").textContent="Copié ✓"}catch(e){$("cl-copy").textContent="Sélectionnez le code"}setTimeout(()=>$("cl-copy").textContent="Copier",1800)};
+async function publishCards(all,msg,btn){btn.disabled=true;btn.textContent="Mise à jour des cartes…";
+  const cards={};
+  for(const c of all){const body={n:(c.name||"").trim().split(/\s+/)[0],h:c.h||[]};
+    for(const k of [nameKey(c.name),normCode(c.code)]){if(!k)continue;const [id,v]=await sealCard(k,body);cards[id]=v}}
+  const data=JSON.parse(JSON.stringify(DATA));data.cards=cards;
+  try{sessionStorage.setItem("glow-hash","fidelite")}catch(e){}
+  return publish(data,msg,"cl-err",btn)}
+$("cl").onsubmit=async e=>{e.preventDefault();if(busy)return;
+  const name=$("cl-name").value.trim();if(!nameKey(name)){err("cl-err","Indiquez le prénom et le nom de la cliente : c'est ce qu'elle tapera pour voir ses points.");$("cl-name").focus();return}
+  if(clients.some(c=>c.id!==clEditing?.id&&nameKey(c.name)===nameKey(name))){err("cl-err","Une cliente porte déjà ce nom. Ajoutez par exemple une initiale pour les distinguer.");$("cl-name").focus();return}
+  const code=clEditing?clEditing.code:normCode($("cl-code").value);
+  if(!clEditing){
+    if(code.length<4){err("cl-err","Le code doit faire au moins 4 lettres ou chiffres.");$("cl-code").focus();return}
+    if(clients.some(c=>normCode(c.code)===code)){err("cl-err","Ce code est déjà utilisé par une autre cliente.");$("cl-code").focus();return}}
+  const rec={name,code,note:$("cl-note").value.trim(),h:clH,updated:new Date().toISOString()};
+  const btn=$("cl-save");busy=true;btn.disabled=true;btn.textContent="Enregistrement…";
+  try{const col=dbNs.collection("rewards");const ref=clEditing?col.doc(clEditing.id):col.doc();await ref.set(rec);
+    busy=false;await publishCards(clients.filter(c=>c.id!==ref.id).concat([Object.assign({id:ref.id},rec)]),clEditing?"Carte de "+name.split(/\s+/)[0]+" mise à jour":"Cliente ajoutée",btn)}
+  catch(x){busy=false;btn.disabled=false;btn.textContent="Enregistrer";err("cl-err","L'enregistrement n'a pas marché. Vérifiez votre connexion et réessayez.")}};
+$("cl-del").onclick=()=>{$("cl-confirm").hidden=false};
+$("cl-del-no").onclick=()=>{$("cl-confirm").hidden=true};
+$("cl-del-yes").onclick=async()=>{if(!clEditing||busy)return;const btn=$("cl-save"),id=clEditing.id;
+  try{busy=true;await dbNs.collection("rewards").doc(id).delete();busy=false;await publishCards(clients.filter(c=>c.id!==id),"Cliente supprimée",btn)}
+  catch(x){busy=false;err("cl-err","La suppression n'a pas marché. Réessayez.")}};
+
+/* ---------- Démarrage ---------- */
+if(DATA.site.logo){$("logo-img").src=B+DATA.site.logo}else $("logo-img").hidden=true;
+$("google").href=DATA.site.google||"https://www.google.com/search?q=Glow+by+Anita";
+DIST.forEach(([l,p])=>{const tr=el("tr");tr.append(el("td",null,l),el("td",null,p===null?"Sur devis":p?eur(p):"Gratuit"));$("zone-t").appendChild(tr)});
+renderUniv();
+const today=new Date().toLocaleDateString("sv-SE");
+$("msg-date").min=today;$("date").min=today;
+$("msg-text").oninput=renderMsg;$("msg-date").onchange=renderMsg;
+$("msg-send").onclick=e=>{if(!$("msg-text").value.trim()){e.preventDefault();err("msg-err","Écrivez votre message avant d'envoyer.");$("msg-text").focus()}else $("msg-err").hidden=true};
+renderMsg();
+initGift();
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copié ✓"}catch(e){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Sélectionné"}setTimeout(()=>b.textContent="Copier",1800)});
+const ds=$("dist");DIST.forEach(([l,p],i)=>{const o=el("option",null,l+(p===null?" — sur devis":p?" — "+eur(p):" — offert"));o.value=i;ds.appendChild(o)});
+ds.value=dist;ds.onchange=e=>{dist=+e.target.value;save();renderCart()};
+$("date").onchange=e=>{date=e.target.value;renderCart()};
+$("open-cart").onclick=()=>{$("scrim").hidden=false;$("close-cart").focus()};
+$("close-cart").onclick=()=>$("scrim").hidden=true;
+["scrim","lb"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))$(id).hidden=true}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("scrim").hidden=true;$("lb").hidden=true;closeEditor();closeEv();closeFq();closeCl();$("cf-scrim").hidden=true}});
+$("budget-go").onclick=()=>{shopTab="materiel";renderShop();$("shop-tabs").scrollIntoView({block:"start"})};
+try{const gh=sessionStorage.getItem("glow-hash");sessionStorage.removeItem("glow-hash");if(gh&&!location.hash)history.replaceState(null,"","#"+gh)}catch(e){}
+render();route(!!location.hash);
+try{const sc=localStorage.getItem("glow-code");if(sc)openCard(sc).then(c=>{if(c)renderRwResult(c)}).catch(()=>{})}catch(e){}
+(async()=>{
+  try{
+    const [u,a,s]=await Promise.all([window.claude?.use("user"),window.claude?.use("artifact"),window.claude?.use("assets")]);
+    artifactNs=a;assetsNs=s;canEdit=!!(u&&a&&await u.canEdit());
+    if(canEdit)dbNs=await window.claude?.use("db");
+    let wasAdmin=false,msg="";try{wasAdmin=sessionStorage.getItem("glow-admin")==="1";msg=sessionStorage.getItem("glow-toast")||"";sessionStorage.removeItem("glow-toast")}catch(e){}
+    if(canEdit&&wasAdmin)admin=true;
+    render();if(msg&&canEdit)toast(msg+" ✓ visible par vos clientes");
+  }catch(e){}
+})();
+</script>
+</body></html>

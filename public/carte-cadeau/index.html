@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carte cadeau · Glow by Anita</title>
+<meta name="description" content="Offrez une carte cadeau Glow by Anita : montant au choix, valable 1 an, envoyée par e-mail juste après le paiement.">
+<link rel="icon" href="/img/d5da8d418b36e0b587286e9e681f8870.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Karla:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/carte-cadeau/style.css">
+</head>
+<body>
+<header class="hd"><div class="in"><a class="logo" href="/"><img src="/img/d5da8d418b36e0b587286e9e681f8870.png" alt="">Glow by Anita</a><a class="btn small alt" href="/carte-cadeau/voir/">J'ai un code</a></div></header>
+<main class="in">
+  <p class="eyebrow">Carte cadeau</p>
+  <h1>Offrez un moment qui brille.</h1>
+  <p class="lead">Choisissez le montant, payez en ligne, et la carte part toute seule par e-mail avec son code.</p>
+  <div class="grid">
+    <div>
+      <div id="preview"></div>
+      <div class="box" style="margin-top:20px">
+        <ul class="rules">
+          <li><span>Montant</span><b>au choix, dès 20 €</b></li>
+          <li><span>Validité</span><b>1 an après l'achat</b></li>
+          <li><span>Utilisable sur</span><b>packs, location, déco</b></li>
+          <li><span>Utilisation</span><b>en une seule fois</b></li>
+          <li><span>Remboursement</span><b>non remboursable</b></li>
+        </ul>
+      </div>
+    </div>
+    <form class="box" id="f" novalidate>
+      <h3>Je compose ma carte</h3>
+      <div class="group"><span class="lbl">Montant</span><div class="choices" id="amts"></div></div>
+      <div class="group" id="other-g" hidden><label class="lbl" for="other">Votre montant (€)</label><input id="other" class="field" type="number" min="20" max="1000" step="1" inputmode="numeric" placeholder="De 20 à 1000 €"></div>
+      <div class="group"><label class="lbl" for="occ">Occasion</label><select id="occ" class="field"></select></div>
+      <div class="group"><label class="lbl" for="from">De la part de</label><input id="from" class="field" maxlength="60" placeholder="ex. Julie"></div>
+      <div class="group"><label class="lbl" for="to">Pour</label><input id="to" class="field" maxlength="60" placeholder="ex. Maman"></div>
+      <div class="group"><label class="lbl" for="msg">Petit mot (facultatif)</label><textarea id="msg" class="field" maxlength="300" placeholder="ex. Joyeux Noël !"></textarea></div>
+      <div class="group"><label class="lbl" for="email">Votre e-mail</label><input id="email" class="field" type="email" autocomplete="email" maxlength="120" placeholder="ex. julie@gmail.com"></div>
+      <div class="group"><span class="lbl">Où envoyer la carte ?</span><div class="choices two" id="dest"></div></div>
+      <div class="group" id="tomail-g" hidden><label class="lbl" for="tomail">E-mail de la personne</label><input id="tomail" class="field" type="email" maxlength="120" placeholder="ex. maman@gmail.com"></div>
+      <p class="err" id="err" hidden></p>
+      <button class="btn" type="submit" id="go">Payer et envoyer la carte</button>
+      <p class="hint">Paiement sécurisé par Stripe (carte, Apple Pay, Google Pay). La carte part par e-mail juste après le paiement.</p>
+    </form>
+  </div>
+</main>
+<footer class="ft"><div class="in">Glow by Anita · Décoration événementielle · Châtel-Guyon (63) · glowbyanita9@gmail.com · 06 38 85 89 86</div></footer>
+<script src="/carte-cadeau/card.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const AMTS = [30, 50, 70, 100];
+const q = new URLSearchParams(location.search);
+let amount = 50, other = false, dest = "me";
+const qa = parseInt(q.get("amount"), 10);
+if (qa) { if (AMTS.includes(qa)) amount = qa; else { other = true; $("other").value = qa; } }
+GC.OCC.forEach(o => { const op = GC.el("option", null, o); op.value = o; $("occ").appendChild(op); });
+if (GC.OCC.includes(q.get("occ"))) $("occ").value = q.get("occ");
+["from", "to", "msg", "email", "tomail"].forEach(k => { if (q.get(k)) $(k).value = q.get(k); });
+if (q.get("dest") === "direct") dest = "direct";
+
+function value() { if (!other) return amount; const v = Math.round(+$("other").value); return v >= 20 && v <= 1000 ? v : 0; }
+function render() {
+  const A = $("amts"); A.textContent = "";
+  AMTS.forEach(v => { const b = GC.el("button", null, GC.eur(v)); b.type = "button"; b.setAttribute("aria-pressed", String(!other && amount === v)); b.onclick = () => { other = false; amount = v; render(); }; A.appendChild(b); });
+  const o = GC.el("button", null, "Autre"); o.type = "button"; o.setAttribute("aria-pressed", String(other)); o.onclick = () => { other = true; render(); setTimeout(() => $("other").focus(), 30); }; A.appendChild(o);
+  $("other-g").hidden = !other;
+  const D = $("dest"); D.textContent = "";
+  [["me", "À moi", "je la transmets"], ["direct", "À la personne", "directement par e-mail"]].forEach(([v, l, s]) => {
+    const b = GC.el("button", null, l); b.type = "button"; b.appendChild(GC.el("small", null, s)); b.setAttribute("aria-pressed", String(dest === v));
+    b.onclick = () => { dest = v; render(); }; D.appendChild(b);
+  });
+  $("tomail-g").hidden = dest !== "direct";
+  const to = $("to").value.trim();
+  GC.card($("preview"), value(), to ? "Pour " + to : "Valable 1 an");
+}
+["other", "to"].forEach(id => $(id).addEventListener("input", render));
+render();
+
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  const fail = (t, id) => { $("err").textContent = t; $("err").hidden = false; if (id) $(id).focus(); };
+  const amt = value();
+  if (!amt) return fail("Choisissez un montant entre 20 et 1000 €.", "other");
+  if (!GC.okMail($("email").value.trim())) return fail("Indiquez votre e-mail.", "email");
+  if (dest === "direct" && !GC.okMail($("tomail").value.trim())) return fail("Indiquez l'e-mail de la personne qui reçoit la carte.", "tomail");
+  $("err").hidden = true;
+  const b = $("go"); b.disabled = true; b.textContent = "Ouverture du paiement…";
+  try {
+    const r = await GC.api("/api/gift-checkout", { amount: amt, occ: $("occ").value, from: $("from").value.trim(), to: $("to").value.trim(), msg: $("msg").value.trim(), email: $("email").value.trim(), dest, tomail: $("tomail").value.trim() });
+    location.href = r.url;
+  } catch (x) { fail(x.message); b.disabled = false; b.textContent = "Payer et envoyer la carte"; }
+};
+</script>
+</body>
+</html>
