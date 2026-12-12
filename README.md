@@ -36,3 +36,5 @@ Webhook Stripe : `https://glowbyanita.netlify.app/api/stripe-webhook`, événeme
 - Commander une carte : https://glowbyanita.netlify.app/carte-cadeau/
 - Voir une carte : https://glowbyanita.netlify.app/carte-cadeau/voir/
 - Gestion (Anita) : https://glowbyanita.netlify.app/carte-cadeau/gestion/
+
+_Dernière mise à jour des réglages : 12 décembre 2026._
