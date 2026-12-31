@@ -309,7 +309,7 @@ const SHELL=`<header class="hd"><div class="in hd-in">
   <a class="pill" href="#contact">Devis gratuit</a>
 </div>
 <nav class="tabbar" aria-label="Rubriques du site"><div class="in" id="nav">
-  <a href="#accueil">Accueil</a><a href="#realisations">Réalisations</a><a href="#boutique">Boutique</a><a href="#tarifs">Tarifs &amp; zone</a><a href="#fidelite">Fidélité</a><a href="#cadeau">Carte cadeau</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  <a href="#accueil">Accueil</a><a href="#realisations">Réalisations</a><a href="#boutique">Boutique</a><a href="#stickers">Stickers</a><a href="#tarifs">Tarifs &amp; zone</a><a href="#fidelite">Fidélité</a><a href="#cadeau">Carte cadeau</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
 </div></nav></header>
 <div class="admin-bar" id="admin-bar" hidden><div class="in">
   <span>Mode gestion : touchez « Modifier » ou « + Ajouter ». Vos clientes ne voient pas ce bandeau.</span>
@@ -343,6 +343,7 @@ const SHELL=`<header class="hd"><div class="in hd-in">
     <h2>Trouvez ce que vous cherchez.</h2>
     <div class="shortcuts">
       <a class="sc" href="#boutique"><b>Boutique</b><span>Packs et matériel à l'unité, avec le prix tout de suite.</span><i>Louer →</i></a>
+      <a class="sc" href="#stickers"><b>Stickers</b><span>Vos prénoms, votre phrase, votre date, dès 3 €.</span><i>Commander →</i></a>
       <a class="sc" href="#tarifs"><b>Tarifs &amp; zone</b><span>Packs, montage, livraison et frais de déplacement.</span><i>Voir les prix →</i></a>
       <a class="sc" href="#realisations"><b>Réalisations</b><span>Les décors que j'ai déjà installés, en photos.</span><i>Regarder →</i></a>
       <a class="sc" href="#fidelite"><b>Fidélité</b><span>Parrainage et Glow Points pour les clientes fidèles.</span><i>Découvrir →</i></a>
@@ -429,6 +430,36 @@ const SHELL=`<header class="hd"><div class="in hd-in">
     </div>
     <p class="hint">Le parrainage fait aussi gagner des Glow Points à la marraine. Points valables à vie, non cumulables avec d'autres offres, non échangeables contre de l'argent.</p>
     <div class="next"><p>Une amie organise un événement ?</p><a class="btn small" href="#contact">Me contacter</a></div>
+  </section>
+</div>
+<div id="v-stick" hidden>
+  <section class="sec in">
+    <p class="eyebrow">Stickers personnalisés</p>
+    <h2>Vos mots, votre style, à coller partout.</h2>
+    <p class="lead">Cadeaux d'invités, dragées, bouteilles, verres, miroir… Composez votre sticker : le prix s'affiche tout de suite.</p>
+    <div class="contact">
+      <div class="box form">
+        <div class="group"><span class="lbl">1. Quel sticker ?</span><div class="seg" id="st-type"></div></div>
+        <div class="group"><span class="lbl">2. Quelle taille ?</span><div class="seg one" id="st-size"></div></div>
+        <div class="group" id="st-w-g"><label class="lbl" for="st-w">Largeur souhaitée, en cm</label><input id="st-w" class="field" type="number" min="1" max="60" step="0.5" inputmode="decimal"><p class="hint">Mesurez l'endroit où vous allez le coller. Je peux ajuster un peu la taille à la découpe : vous validez toujours le modèle avant.</p></div>
+        <div class="group"><label class="lbl" for="st-text">3. Que voulez-vous écrire ?</label><textarea id="st-text" class="field" maxlength="300" style="min-height:80px" placeholder="ex. Merci · Léa &amp; Hugo · 12 juin 2027"></textarea></div>
+        <div class="group"><label class="lbl" for="st-style">4. Couleurs, thème (facultatif)</label><input id="st-style" class="field" maxlength="120" placeholder="ex. beige et doré, fleurs"></div>
+        <div class="group"><label class="lbl" for="st-date">5. Pour quelle date ? (facultatif)</label><input type="date" id="st-date"></div>
+        <div class="group"><label class="lbl" for="st-note">6. Autre chose à me dire ? (facultatif)</label><textarea id="st-note" class="field" maxlength="500" style="min-height:80px" placeholder="ex. c'est pour coller sur un miroir, j'aimerais une écriture fine…"></textarea></div>
+        <label class="check" id="st-logo-g"><input type="checkbox" id="st-logo"> Ajouter un logo ou une photo (+ 5 €)</label>
+        <div class="group"><span class="lbl" id="st-qty-l"></span><div class="qty" id="st-qty"></div><p class="hint" id="st-deal"></p></div>
+        <table aria-live="polite"><tbody id="st-recap"></tbody></table>
+        <p class="err" id="st-err" hidden></p>
+        <a class="btn" id="st-send" href="#" target="_blank" rel="noopener">Commander mes stickers</a>
+        <p class="hint">Le formulaire s'ouvre avec votre commande déjà remplie. Rien n'est à payer pour l'instant.</p>
+      </div>
+      <div class="box"><span class="label">Comment ça marche</span><ol class="steps">
+        <li>Vous composez votre sticker et envoyez votre commande.</li>
+        <li>Je vous envoie le modèle et le prix exact à valider. Une modification est comprise.</li>
+        <li>Vous payez en ligne, puis je fabrique vos stickers.</li>
+        <li>Retrait gratuit au point de RDV, ou envoi dans toute la France (frais de port en plus).</li></ol>
+        <p class="hint">Plusieurs modèles, ou une très grande quantité ? <a class="link" href="#contact">Demandez un devis gratuit</a>.</p></div>
+    </div>
   </section>
 </div>
 <div id="v-cadeau" hidden>
@@ -708,6 +739,7 @@ document.body.insertAdjacentHTML("beforeend",SHELL);
 
 const RESET=":root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}";
 const FORM="https://form.jotform.com/263056301172043";
+const formUrl=(type,recap)=>FORM+"?"+new URLSearchParams({q2_radio0:type,q13_textarea11:recap}).toString().replace(/\+/g,"%20");
 const B="/img/";const VID="/video/";
 const DATA=JSON.parse(document.getElementById("data").textContent);
 DATA.events=DATA.events||[];DATA.site=DATA.site||{};DATA.faq=DATA.faq||[];
@@ -852,10 +884,10 @@ function renderCart(){
   $("note").hidden=!count;
   $("bar-count").textContent=count?count+" article"+(count>1?"s":"")+" · total estimé":"Panier vide";
   $("bar-total").textContent=count?eur(total)+(quote?"+":""):"0 €";
-  $("bar").hidden=admin||!(count||view==="shop");
+  $("bar").hidden=admin||view==="stick"||!(count||view==="shop");
   const items=Object.entries(cart).map(([id,n])=>n+" x "+m[id].name).join(", ");
   const summary=["Panier : "+(items||"vide"),"Service : "+s.name,s.delivery?"Distance : "+DIST[dist][0]:"","Date : "+(date?new Date(date+"T12:00").toLocaleDateString("fr-FR"):"non précisée"),"Total estimé : "+(count?eur(total)+(quote?" (à confirmer par devis)":""):"—")].filter(Boolean).join(" | ");
-  const url=t=>FORM+"?"+new URLSearchParams({typeDe:t,recapitulatifDe:summary}).toString();
+  const url=t=>formUrl(t,summary);
   $("book").href=url("Réservation");$("ask-quote").href=url("Demande de devis");
   $("book").setAttribute("aria-disabled",String(!count));$("ask-quote").setAttribute("aria-disabled",String(!count));
   $("depo").hidden=!count}
@@ -925,7 +957,43 @@ function renderMsg(){const S=$("msg-type");S.textContent="";
   MSG.forEach(([v,l])=>{const b=el("button",null,l);b.type="button";b.setAttribute("aria-pressed",String(msgType===v));b.onclick=()=>{msgType=v;renderMsg()};S.appendChild(b)});
   const t=$("msg-text").value.trim(),d=$("msg-date").value;
   const rec=["Demande : "+(MSG.find(m=>m[0]===msgType)||MSG[0])[1],"Date : "+(d?new Date(d+"T12:00").toLocaleDateString("fr-FR"):"non précisée"),"Message : "+(t||"—")].join(" | ");
-  $("msg-send").href=FORM+"?"+new URLSearchParams({typeDe:"Demande de devis",recapitulatifDe:rec}).toString()}
+  $("msg-send").href=formUrl("Demande de devis",rec)}
+
+/* ---------- Stickers : prix = [quantité mini, prix unitaire] ---------- */
+const ST_FORM="https://form.jotform.com/263642338884064";
+const STICK=[
+  {name:"Imprimé",note:"en planche, tout en couleurs",unit:"planche",sizes:[
+    {name:"Petits ronds 4 cm",note:"24 par planche",p:[[1,6],[5,5],[10,4.5]]},
+    {name:"Moyens 5–6 cm",note:"15 par planche",p:[[1,6],[5,5],[10,4.5]]},
+    {name:"Grands 8–10 cm",note:"6 par planche, pour les bouteilles",p:[[1,6],[5,5],[10,4.5]]}]},
+  {name:"Vinyle découpé",note:"prénom ou phrase, sans fond",unit:"sticker",sizes:[
+    {name:"Petit, moins de 10 cm",note:"un prénom sur un verre",w:[1,10],ex:8,p:[[1,3],[10,2.5]]},
+    {name:"Moyen, 10 à 30 cm",note:"une boîte, un cadre",w:[10,30],ex:20,p:[[1,8]]},
+    {name:"Grand, 30 à 60 cm",note:"une phrase sur un miroir",w:[30,60],ex:45,p:[[1,15]],from:true}]}
+];
+const ST_LOGO=5,ST_MAX=50;
+let stT=0,stS=0,stN=1;
+const eur2=n=>n.toLocaleString("fr-FR",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" €";
+const stW=()=>parseFloat($("st-w").value)||0;
+function renderStick(){
+  const seg=(id,list,cur,set)=>{const S=$(id);S.textContent="";list.forEach((o,i)=>{const b=el("button",null,o.name);b.type="button";b.setAttribute("aria-pressed",String(i===cur));b.appendChild(el("small",null,o.note+(o.p?" · "+(o.from?"dès ":"")+eur2(o.p[0][1]):"")));b.onclick=()=>{set(i);renderStick()};S.appendChild(b)})};
+  const T=STICK[stT],Z=T.sizes[stS],pl=n=>n+" "+T.unit+(n>1?"s":"");
+  seg("st-type",STICK,stT,i=>{stT=i;stS=0;stN=1});seg("st-size",T.sizes,stS,i=>{stS=i});
+  const printed=stT===0;$("st-logo-g").hidden=!printed;$("st-w-g").hidden=!Z.w;if(Z.w)$("st-w").placeholder="ex. "+Z.ex;const logo=printed&&$("st-logo").checked;
+  const u=Z.p.filter(x=>stN>=x[0]).pop()[1],total=u*stN+(logo?ST_LOGO:0),plus=Z.from?"à partir de ":"";
+  $("st-qty-l").textContent="7. Combien de "+T.unit+"s ?";
+  const Q=$("st-qty");Q.textContent="";const btn=(t,l,d,off)=>{const b=el("button",null,t);b.type="button";b.setAttribute("aria-label",l);b.disabled=off;b.onclick=()=>{stN+=d;renderStick()};return b};
+  Q.append(btn("−","Une quantité de moins",-1,stN<=1),el("output",null,stN),btn("+","Une quantité de plus",1,stN>=ST_MAX));
+  $("st-deal").textContent=Z.p.slice(1).map(x=>eur2(x[1])+" dès "+pl(x[0])).join(", puis ");$("st-deal").hidden=Z.p.length<2;
+  const R=$("st-recap");R.textContent="";const row=(a,b,c)=>{const tr=el("tr",c);tr.append(el("td",null,a),el("td",null,b));R.appendChild(tr)};
+  row(pl(stN)+" × "+eur2(u),eur2(u*stN));if(logo)row("Logo ou photo",eur2(ST_LOGO));row("Total hors envoi",plus+eur2(total),"sum");
+  const d=$("st-date").value,rec=["Sticker : "+T.name+", "+Z.name,Z.w?"Largeur : "+(stW()?stW().toLocaleString("fr-FR")+" cm":"—"):"","Quantité : "+pl(stN)+(printed?" ("+Z.note.split(",")[0]+")":""),"Texte : "+($("st-text").value.trim()||"—"),"Couleurs / thème : "+($("st-style").value.trim()||"—"),"Pour le : "+(d?new Date(d+"T12:00").toLocaleDateString("fr-FR"):"non précisé"),logo?"Avec logo ou photo (à joindre plus bas)":"","Total hors envoi : "+plus+eur2(total)].filter(Boolean).join(" | ");
+  $("st-send").href=ST_FORM+"?"+new URLSearchParams(Object.assign({q2_textarea0:rec},$("st-note").value.trim()?{q9_textarea7:$("st-note").value.trim()}:{})).toString().replace(/\+/g,"%20")}
+["st-text","st-style","st-date","st-logo","st-w","st-note"].forEach(id=>$(id).addEventListener("input",()=>{$("st-err").hidden=true;renderStick()}));
+$("st-send").addEventListener("click",e=>{const w=STICK[stT].sizes[stS].w;
+  if(w&&(stW()<w[0]||stW()>w[1])){e.preventDefault();err("st-err",!stW()?"Indiquez la largeur souhaitée, en cm.":stW()>60?"Au-delà de 60 cm, demandez-moi un devis.":"Pour cette taille, la largeur va de "+w[0]+" à "+w[1]+" cm. Changez la largeur ou la taille.");$("st-w").focus();return}
+  if(!$("st-text").value.trim()&&!(stT===0&&$("st-logo").checked)){e.preventDefault();err("st-err","Écrivez le texte de votre sticker.");$("st-text").focus()}});
+renderStick();
 
 /* ---------- Carte cadeau ---------- */
 const GIFT_AMTS=[30,50,70,100],GIFT_OCC=["Noël","Saint-Valentin","Fête des grands-mères","Fête des mères","Fête des pères","Anniversaire","Mariage","Naissance / baby shower","Juste pour faire plaisir"];
@@ -1028,8 +1096,8 @@ function initGiftAdmin(){
 
 /* ---------- Vues ---------- */
 /* onglet -> vue ; les anciennes ancres (univers, zone…) restent valables */
-const VIEWS={accueil:"home",univers:"home",apercu:"home",realisations:"real",boutique:"shop",tarifs:"tarifs",zone:"tarifs",fidelite:"fid",cadeau:"cadeau","carte-cadeau":"cadeau",faq:"faq",contact:"contact"};
-const TAB_OF={home:"accueil",real:"realisations",shop:"boutique",tarifs:"tarifs",fid:"fidelite",cadeau:"cadeau",faq:"faq",contact:"contact"};
+const VIEWS={accueil:"home",univers:"home",apercu:"home",realisations:"real",boutique:"shop",stickers:"stick",tarifs:"tarifs",zone:"tarifs",fidelite:"fid",cadeau:"cadeau","carte-cadeau":"cadeau",faq:"faq",contact:"contact"};
+const TAB_OF={home:"accueil",real:"realisations",shop:"boutique",stick:"stickers",tarifs:"tarifs",fid:"fidelite",cadeau:"cadeau",faq:"faq",contact:"contact"};
 const SUB={univers:1,apercu:1,zone:1};
 function route(scroll){
   const h=decodeURIComponent(location.hash.slice(1))||"accueil";
