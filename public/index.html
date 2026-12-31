@@ -988,7 +988,7 @@ function renderStick(){
   const R=$("st-recap");R.textContent="";const row=(a,b,c)=>{const tr=el("tr",c);tr.append(el("td",null,a),el("td",null,b));R.appendChild(tr)};
   row(pl(stN)+" × "+eur2(u),eur2(u*stN));if(logo)row("Logo ou photo",eur2(ST_LOGO));row("Total hors envoi",plus+eur2(total),"sum");
   const d=$("st-date").value,rec=["Sticker : "+T.name+", "+Z.name,Z.w?"Largeur : "+(stW()?stW().toLocaleString("fr-FR")+" cm":"—"):"","Quantité : "+pl(stN)+(printed?" ("+Z.note.split(",")[0]+")":""),"Texte : "+($("st-text").value.trim()||"—"),"Couleurs / thème : "+($("st-style").value.trim()||"—"),"Pour le : "+(d?new Date(d+"T12:00").toLocaleDateString("fr-FR"):"non précisé"),logo?"Avec logo ou photo (à joindre plus bas)":"","Total hors envoi : "+plus+eur2(total)].filter(Boolean).join(" | ");
-  $("st-send").href=ST_FORM+"?"+new URLSearchParams(Object.assign({q2_textarea0:rec},$("st-note").value.trim()?{q9_textarea7:$("st-note").value.trim()}:{})).toString().replace(/\+/g,"%20")}
+  $("st-send").href=ST_FORM+"?"+new URLSearchParams(Object.assign({q2_textarea0:rec,"q5_phone3[area]":"+33"},$("st-note").value.trim()?{q9_textarea7:$("st-note").value.trim()}:{})).toString().replace(/\+/g,"%20")}
 ["st-text","st-style","st-date","st-logo","st-w","st-note"].forEach(id=>$(id).addEventListener("input",()=>{$("st-err").hidden=true;renderStick()}));
 $("st-send").addEventListener("click",e=>{const w=STICK[stT].sizes[stS].w;
   if(w&&(stW()<w[0]||stW()>w[1])){e.preventDefault();err("st-err",!stW()?"Indiquez la largeur souhaitée, en cm.":stW()>60?"Au-delà de 60 cm, demandez-moi un devis.":"Pour cette taille, la largeur va de "+w[0]+" à "+w[1]+" cm. Changez la largeur ou la taille.");$("st-w").focus();return}
